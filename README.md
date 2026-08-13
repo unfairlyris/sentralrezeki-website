@@ -1,6 +1,6 @@
 # Sentral Rezeki Hardware — Project Handoff
 
-> **Version:** V10 — Full Real-Visual Pass + Self-contained Motion  
+> **Version:** V11 — Desktop Motion Fix + Brand Integration  
 > **Domain:** `https://sentralrezeki.my.id`  
 > **Stack:** HTML, CSS, Vanilla JavaScript + Web Animations API  
 > **Deployment:** GitHub → Cloudflare Pages
@@ -166,7 +166,9 @@ Masukkan file baru ke `assets/images/` dan pertahankan `alt` text yang deskripti
 ## 8. Brand Assets
 
 ```text
-assets/images/sr-hardware-logo.png  # logo horizontal header/footer
+assets/images/sr-hardware-logo.png         # logo horizontal header
+assets/images/sr-hardware-logo-footer.png  # logo putih/orange transparan untuk footer gelap
+assets/images/whatsapp-logo.png            # WhatsApp mark untuk floating CTA
 assets/images/sr-hardware-mark.png  # compact brand mark / OG image
 assets/images/favicon.png           # browser favicon
 ```
@@ -212,18 +214,18 @@ stagger      : ±0.04–0.10s
 repeat       : once only
 ```
 
-Engine motion V10 sepenuhnya berada di `js/main.js`: Vanilla JavaScript, Web Animations API, IntersectionObserver, dan requestAnimationFrame smooth-wheel engine untuk desktop/fine pointer. Tidak ada dependency motion CDN. Mobile/touch tetap native agar gesture natural. Anchor link memakai animated smooth scroll dengan offset sticky header. `prefers-reduced-motion` tetap dihormati.
+Engine motion V11 sepenuhnya berada di `js/main.js`: Vanilla JavaScript, Web Animations API, IntersectionObserver, dan requestAnimationFrame smooth-wheel engine untuk desktop viewport + wheel input. Tidak ada dependency motion CDN. Mobile/touch tetap native agar gesture natural. Anchor link memakai animated smooth scroll dengan offset sticky header. `prefers-reduced-motion` tetap dihormati.
 
 Loaded di seluruh halaman:
 
 ```html
-<script src="js/main.js?v=10"></script>
+<script src="js/main.js?v=11"></script>
 ```
 
 CSS:
 
 ```html
-<link rel="stylesheet" href="css/style.css?v=10">
+<link rel="stylesheet" href="css/style.css?v=11">
 ```
 
 Debug: `?motion=force` untuk memaksa motion dan `?motion=off` untuk mematikannya.
@@ -451,6 +453,17 @@ Jika di masa depan ada secrets:
 - jangan commit `.env`;
 - gunakan environment variables / secret manager hosting.
 
+
+### V11 Desktop Motion + Brand Integration
+
+V11 memperbaiki tiga issue yang ditemukan pada production preview:
+
+- smooth wheel desktop tidak lagi bergantung pada `pointer:fine`, sehingga laptop Windows/touch-capable PC tidak salah jatuh ke native/no-motion mode;
+- `prefers-reduced-motion` tetap dihormati untuk menghilangkan inertia/gerakan translasi, tetapi konten mendapat fade singkat agar tidak terasa benar-benar statis;
+- footer memakai wordmark transparan putih/orange tanpa kotak putih;
+- floating WhatsApp memakai asset logo WhatsApp yang diberikan owner, bukan teks `WA`;
+- cache-busting CSS/JS dinaikkan menjadi `?v=11`.
+
 ### V10 Full Real-Visual Pass + Motion Polish
 
 V10 menyelesaikan pass visual pada halaman aktif: `produk.html` dan `proyek.html` tidak lagi merujuk ke SVG placeholder. Seluruh kategori produk dan kartu proyek sekarang memakai WebP 3:2 yang relevan. Visual proyek bersifat representatif, bukan klaim dokumentasi proyek asli. Motion tetap self-contained tanpa CDN; desktop memakai smooth wheel inertia, sedangkan anchor navigation pada touch/mobile sekarang memakai native smooth behavior saat motion diizinkan.
@@ -459,7 +472,7 @@ V10 menyelesaikan pass visual pada halaman aktif: `produk.html` dan `proyek.html
 
 ```text
 PROJECT     : Sentral Rezeki Hardware Website
-VERSION     : V10 — Full Real-Visual Pass + Self-contained Motion
+VERSION     : V11 — Desktop Motion Fix + Brand Integration
 DOMAIN      : sentralrezeki.my.id
 TYPE        : Static company profile + product catalogue
 BUSINESS    : Supplier + Applicator / Subkontraktor Aluminium & Kaca
@@ -469,7 +482,7 @@ IMAGES      : All active-page catalogue/project visuals use optimized WebP; proj
 BACKEND     : None
 FORM        : WhatsApp inquiry (not email backend)
 PRIMARY CTA : WhatsApp Admin selector
-MOTION      : Self-contained desktop smooth scroll + Smooth Fade-Up Reveal
+MOTION      : Self-contained desktop smooth scroll + Smooth Fade-Up Reveal; reduced-motion memakai fade singkat tanpa inertia
 ```
 
 **Untuk developer berikutnya:** baca bagian Motion System, Global Data, Deployment, dan QA Checklist sebelum melakukan perubahan.

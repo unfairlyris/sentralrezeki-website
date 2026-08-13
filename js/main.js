@@ -1,5 +1,5 @@
 /* =========================================================
-   SENTRAL REZEKI HARDWARE — V10
+   SENTRAL REZEKI HARDWARE — V11
    Self-contained premium motion. No external CDN required.
    ========================================================= */
 (() => {
@@ -10,14 +10,16 @@
   const forceMotion = qs.get('motion') === 'force';
   const motionOff = qs.get('motion') === 'off';
   const reduceMotion = !forceMotion && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const motionOK = !motionOff && !reduceMotion;
+  // V11: reveal motion still runs in reduced-motion environments as a short fade only.
+  // Smooth/inertial scrolling remains disabled there.
+  const motionOK = !motionOff;
   const clamp = (n, a, b) => Math.min(b, Math.max(a, n));
   const expoOut = (t) => t === 1 ? 1 : 1 - Math.pow(2, -10 * t);
 
   /* ---------------- Smooth desktop wheel ---------------- */
   class SmoothScroll {
     constructor() {
-      this.enabled = motionOK && matchMedia('(pointer:fine)').matches;
+      this.enabled = false;
       this.current = scrollY;
       this.target = scrollY;
       this.raf = 0;
@@ -25,19 +27,27 @@
       this.tween = false;
       this.selfWrite = false;
 
-      if (this.enabled) {
-        addEventListener('wheel', (e) => this.onWheel(e), { passive:false });
-        addEventListener('scroll', () => this.onNativeScroll(), { passive:true });
-        addEventListener('keydown', (e) => {
-          if (['PageDown','PageUp','Home','End','ArrowDown','ArrowUp',' '].includes(e.key)) this.cancel();
-        }, { passive:true });
-        addEventListener('mousedown', (e) => {
-          if (e.clientX >= document.documentElement.clientWidth - 24) this.cancel();
-        }, { passive:true });
-        root.dataset.scrollEngine = 'sr-smooth';
-      } else {
-        root.dataset.scrollEngine = reduceMotion ? 'reduced' : 'native';
-      }
+      // Always register the listeners. The previous pointer:fine gate could report
+      // false on some Windows laptops / touch-capable PCs and silently disable
+      // desktop smooth motion. V11 keys desktop scrolling to viewport + wheel input.
+      addEventListener('wheel', (e) => this.onWheel(e), { passive:false });
+      addEventListener('scroll', () => this.onNativeScroll(), { passive:true });
+      addEventListener('keydown', (e) => {
+        if (['PageDown','PageUp','Home','End','ArrowDown','ArrowUp',' '].includes(e.key)) this.cancel();
+      }, { passive:true });
+      addEventListener('mousedown', (e) => {
+        if (e.clientX >= document.documentElement.clientWidth - 24) this.cancel();
+      }, { passive:true });
+      addEventListener('resize', () => this.syncMode(), { passive:true });
+      this.syncMode();
+    }
+
+    syncMode() {
+      const next = motionOK && !reduceMotion && innerWidth > 960;
+      if (this.enabled && !next) this.cancel();
+      this.enabled = next;
+      this.current = this.target = scrollY;
+      root.dataset.scrollEngine = this.enabled ? 'sr-smooth' : (reduceMotion ? 'reduced' : 'native');
     }
 
     max() { return Math.max(0, document.documentElement.scrollHeight - innerHeight); }
@@ -120,7 +130,7 @@
       const end = clamp(y, 0, this.max());
       this.cancel();
       if (!this.enabled || immediate || !motionOK) {
-        const behavior = !immediate && motionOK ? 'smooth' : 'auto';
+        const behavior = !immediate && motionOK && !reduceMotion ? 'smooth' : 'auto';
         scrollTo({ top:end, left:0, behavior });
         this.current = this.target = end;
         return;
@@ -212,12 +222,12 @@
   /* ---------------- Premium reveal system ---------------- */
   function initMotion() {
     if (!motionOK || !('animate' in Element.prototype)) {
-      root.dataset.motionEngine = reduceMotion ? 'reduced' : 'static';
+      root.dataset.motionEngine = motionOff ? 'off' : 'static';
       return;
     }
-    root.dataset.motionEngine = 'waapi';
+    root.dataset.motionEngine = reduceMotion ? 'waapi-reduced' : 'waapi';
     const mobile = matchMedia('(max-width:640px)').matches;
-    const defaultY = mobile ? 24 : 38;
+    const defaultY = reduceMotion ? 0 : (mobile ? 24 : 38);
     const groups = [];
     const claimed = new WeakSet();
 
@@ -264,8 +274,8 @@
     const wa = document.querySelector('.wa-float'); if (wa) add(wa,[wa],{y:14,scale:.94,duration:720,delay:680},true);
 
     function prepare(group) {
-      const y = group.options.y ?? defaultY;
-      const scale = group.options.scale ?? 1;
+      const y = reduceMotion ? 0 : (group.options.y ?? defaultY);
+      const scale = reduceMotion ? 1 : (group.options.scale ?? 1);
       group.items.forEach(el => {
         el.classList.add('sr-motion-item');
         el.style.opacity='0';
@@ -277,11 +287,11 @@
     function play(group) {
       if (group.played) return;
       group.played=true;
-      const y=group.options.y ?? defaultY;
-      const scale=group.options.scale ?? 1;
-      const duration=group.options.duration ?? 930;
-      const stagger=group.options.stagger ?? 78;
-      const delay=group.options.delay ?? 0;
+      const y=reduceMotion ? 0 : (group.options.y ?? defaultY);
+      const scale=reduceMotion ? 1 : (group.options.scale ?? 1);
+      const duration=reduceMotion ? 240 : (group.options.duration ?? 930);
+      const stagger=reduceMotion ? 22 : (group.options.stagger ?? 78);
+      const delay=reduceMotion ? Math.min(group.options.delay ?? 0, 80) : (group.options.delay ?? 0);
       group.items.forEach((el,i) => {
         const anim=el.animate([
           {opacity:0,visibility:'hidden',transform:`translate3d(0,${y}px,0) scale(${scale})`},
@@ -320,7 +330,10 @@
     modal.classList.add('open'); modal.setAttribute('aria-hidden','false'); document.body.classList.add('modal-open'); smooth.stop();
     requestAnimationFrame(() => {
       const card=modal.querySelector('.wa-modal-card');
-      if (motionOK && card?.animate) card.animate([{opacity:0,transform:'translate3d(0,18px,0) scale(.985)'},{opacity:1,transform:'translate3d(0,0,0) scale(1)'}],{duration:420,easing:'cubic-bezier(.22,1,.36,1)',fill:'both'});
+      if (motionOK && card?.animate) {
+        const fromTransform = reduceMotion ? 'none' : 'translate3d(0,18px,0) scale(.985)';
+        card.animate([{opacity:0,transform:fromTransform},{opacity:1,transform:'none'}],{duration:reduceMotion?220:420,easing:'cubic-bezier(.22,1,.36,1)',fill:'both'});
+      }
       (modal.querySelector('.wa-close') || focusables()[0])?.focus();
     });
   }

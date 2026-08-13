@@ -18,10 +18,10 @@
 @media(max-width:640px){.container{width:min(calc(100% - 28px),var(--max))}.section{padding:76px 0}.section-sm{padding:60px 0}.site-header{height:76px}.brand-logo img{width:165px;max-height:45px}.nav-links{inset:76px 0 auto;max-height:calc(100vh - 76px)}.hero{padding-top:28px}.hero-media{min-height:auto;aspect-ratio:4/3}.h1{font-size:clamp(2.9rem,14vw,4.4rem)}.hero-note{grid-template-columns:auto 1fr}.service-grid,.project-grid,.vm-grid{grid-template-columns:1fr}.service-copy p{min-height:0}.process-grid{grid-template-columns:1fr}.process-item,.process-item+ .process-item{padding:22px 0;border-right:0;border-top:1px solid rgba(255,255,255,.18);min-height:auto}.process-item:first-child{border-top:0}.cta-box{padding:34px 26px;flex-direction:column}.page-hero{padding:65px 0 42px}.page-cover{height:auto;aspect-ratio:4/3}.product-row{grid-template-columns:1fr;gap:20px}.product-desc{grid-column:auto}.contact-form{padding:30px 22px}.contact-admins a{flex-direction:column;gap:2px}.footer-grid{grid-template-columns:1fr}.footer-bottom{flex-direction:column}.wa-modal-card{right:16px;bottom:16px;padding:28px 22px}.wa-admin-list button{flex-direction:column;gap:2px}.display{font-size:clamp(3.7rem,21vw,6.2rem)}}
 /* Motion reliability: transform/opacity only; no layout-changing animation. */
 .sr-motion-item{will-change:transform,opacity;backface-visibility:hidden}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal,.sr-motion-item{opacity:1!important;visibility:visible!important;transform:none!important;transition:none!important;will-change:auto!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal,.sr-motion-item{transform:none!important;transition:none!important;will-change:opacity!important}}
 
 /* =========================================================
-   V10 — Real Visual Completion + Self-contained Premium Motion
+   V11 — Desktop Motion Reliability + Brand Integration
    Calm architectural movement: transform + opacity first.
    ========================================================= */
 html{scroll-padding-top:112px}
@@ -53,7 +53,7 @@ body.modal-open{overflow:hidden}
 @media(prefers-reduced-motion:reduce){
  html{scroll-behavior:auto!important;scroll-padding-top:100px}
  *,*::before,*::after{scroll-behavior:auto!important}
- .reveal,.sr-motion-item{opacity:1!important;visibility:visible!important;transform:none!important;animation:none!important;transition:none!important;will-change:auto!important}
+ .reveal,.sr-motion-item{transform:none!important;transition:none!important;will-change:opacity!important}
  .scroll-progress{display:none}
 }
 
@@ -64,3 +64,34 @@ body.modal-open{overflow:hidden}
 .product-row:hover img{transform:scale(1.018);filter:saturate(1.025) contrast(1.01)}
 @media(max-width:960px){.product-row:hover img{transform:none;filter:none}}
 @media(prefers-reduced-motion:reduce){.product-row img{transition:none!important}.product-row:hover img{transform:none!important;filter:none!important}}
+
+
+/* =========================================================
+   V11 — Desktop Motion + Footer Branding + WhatsApp Identity
+   ========================================================= */
+.footer .brand-logo{
+  display:inline-flex;align-items:center;background:transparent;padding:0;border-radius:0;
+  margin:0 0 18px;
+}
+.footer .brand-logo img{width:238px;max-height:none;height:auto;object-fit:contain}
+.footer-brand p{margin-top:0}
+
+.wa-float{
+  width:62px;height:62px;display:grid;place-items:center;padding:7px;overflow:hidden;
+  background:#fff;border:1px solid rgba(8,29,61,.12);color:inherit;
+  box-shadow:0 14px 36px rgba(8,29,61,.23);
+}
+.wa-float img{width:100%;height:100%;object-fit:contain;pointer-events:none}
+.wa-float:hover{background:#fff;transform:translateY(-4px) scale(1.035);box-shadow:0 20px 46px rgba(8,29,61,.28)}
+.wa-float:active{transform:translateY(-1px) scale(.985)}
+
+@media(max-width:640px){
+  .footer .brand-logo img{width:220px}
+  .wa-float{right:16px;bottom:16px;width:58px;height:58px;padding:6px}
+}
+
+/* Reduced-motion still gets a short opacity reveal, never movement/inertia. */
+@media(prefers-reduced-motion:reduce){
+  .sr-motion-item{transform:none!important;will-change:opacity!important}
+  .service-card:hover,.project-card:hover,.category-chips a:hover,.btn:hover,.nav-cta:hover,.wa-float:hover{transform:none!important}
+}
