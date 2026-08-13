@@ -500,3 +500,17 @@ V7 tetap mempertahankan layout, visual, business data, WhatsApp flow, dan satu m
 - cache-busting CSS/JS dinaikkan menjadi `?v=7`.
 
 Tidak ada perubahan pada business positioning, kategori produk, nomor WhatsApp, alamat, canonical domain, atau desain utama.
+
+
+## V12 — responsive typography & layout QA
+- Homepage hero no longer uses a forced line break; wrapping is responsive.
+- System UI font stack reduces font metric differences across desktop and mobile.
+- Heading caps and line heights are safer; large text no longer crowds adjacent copy.
+- Grid/flex children use min-width:0 to prevent column collisions.
+- Long email/address/CTA text can wrap safely.
+- Tablet and phone layouts stack earlier, with dedicated 960/720/640/380 breakpoints.
+- Mobile CTA buttons use full width where needed.
+- Footer reserves clearance for the fixed WhatsApp button.
+- WhatsApp modal respects dynamic viewport height and safe-area insets.
+
+- On screens up to 720px, the floating WhatsApp button auto-hides while an equivalent WhatsApp CTA, contact form, or footer is visible, preventing overlap with tappable content.

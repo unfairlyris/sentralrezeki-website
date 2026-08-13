@@ -1,5 +1,5 @@
 /* =========================================================
-   SENTRAL REZEKI HARDWARE — V11
+   SENTRAL REZEKI HARDWARE — V12
    Self-contained premium motion. No external CDN required.
    ========================================================= */
 (() => {
@@ -226,7 +226,7 @@
       return;
     }
     root.dataset.motionEngine = reduceMotion ? 'waapi-reduced' : 'waapi';
-    const mobile = matchMedia('(max-width:640px)').matches;
+    const mobile = matchMedia('(max-width:720px)').matches;
     const defaultY = reduceMotion ? 0 : (mobile ? 24 : 38);
     const groups = [];
     const claimed = new WeakSet();
@@ -317,6 +317,28 @@
     map.forEach((_,trigger) => observer.observe(trigger));
   }
 
+  /* ---------------- Mobile WhatsApp clearance ---------------- */
+  function initWaClearance() {
+    const float = document.querySelector('.wa-float');
+    if (!float || !('IntersectionObserver' in window)) return;
+    const mq = matchMedia('(max-width:720px)');
+    const blockers = Array.from(document.querySelectorAll('.js-wa:not(.wa-float), .contact-form, .footer'));
+    if (!blockers.length) return;
+    const visible = new Set();
+    const update = () => float.classList.toggle('wa-clearance-hidden', mq.matches && visible.size > 0);
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) visible.add(entry.target);
+        else visible.delete(entry.target);
+      });
+      update();
+    }, { threshold:.01, rootMargin:'-4% 0px -4% 0px' });
+    blockers.forEach(el => observer.observe(el));
+    if (mq.addEventListener) mq.addEventListener('change', update);
+    else mq.addListener(update);
+    update();
+  }
+
   /* ---------------- WhatsApp picker ---------------- */
   const modal=document.getElementById('waModal');
   let pendingMessage='Halo SR Hardware, saya ingin bertanya.';
@@ -362,6 +384,7 @@
     openPicker(`Halo SR Hardware, saya ingin mengirim inquiry.\n\nNama: ${d.get('name')}\nNo. WhatsApp: ${d.get('phone')}\nKebutuhan: ${d.get('need')}\n\nDetail:\n${d.get('message')}`);
   });
 
+  initWaClearance();
   initScrollChrome();
   initMotion();
 })();
