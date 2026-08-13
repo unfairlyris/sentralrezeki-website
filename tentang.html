@@ -13,7 +13,7 @@
   <meta property="og:url" content="https://sentralrezeki.my.id/tentang.html">
   <meta property="og:image" content="https://sentralrezeki.my.id/assets/images/sr-hardware-mark.png">
   <link rel="icon" type="image/png" href="assets/images/favicon.png">
-  <link rel="stylesheet" href="css/style.css?v=6">
+  <link rel="stylesheet" href="css/style.css?v=10">
   <script type="application/ld+json">{
     "@context":"https://schema.org","@type":"Organization","name":"Sentral Rezeki Hardware","alternateName":"SR Hardware","url":"https://sentralrezeki.my.id","email":"sentralrezekihardware.id@gmail.com","logo":"https://sentralrezeki.my.id/assets/images/sr-hardware-logo.png","contactPoint":[
       {"@type":"ContactPoint","telephone":"+62-811-1017-471","contactType":"sales","areaServed":"ID","availableLanguage":"Indonesian"},
@@ -25,12 +25,12 @@
 <header class="site-header">
   <div class="container nav">
     <a class="brand brand-logo" href="index.html" aria-label="SR Hardware Home"><img src="assets/images/sr-hardware-logo.png" alt="SR Hardware"></a>
-    <nav class="nav-links" aria-label="Navigasi utama"><a class="" href="index.html">Home</a><a class="active" href="tentang.html">Tentang</a><a class="" href="produk.html">Produk</a><a class="" href="proyek.html">Proyek</a><a class="" href="contact.html">Contact</a></nav>
+    <nav class="nav-links" id="primaryNav" aria-label="Navigasi utama"><a class="" href="index.html">Home</a><a class="active" href="tentang.html">Tentang</a><a class="" href="produk.html">Produk</a><a class="" href="proyek.html">Proyek</a><a class="" href="contact.html">Contact</a></nav>
     <button class="nav-cta js-wa" data-wa-message="Halo SR Hardware, saya ingin konsultasi mengenai produk atau pemasangan." type="button">Konsultasi</button>
-    <button class="menu-btn" aria-label="Buka menu" aria-expanded="false" type="button"><span></span><span></span></button>
+    <button class="menu-btn" aria-label="Buka menu" aria-expanded="false" aria-controls="primaryNav" type="button"><span></span><span></span></button>
   </div>
 </header>
-<main><section class="page-hero"><div class="container page-grid"><div><span class="eyebrow">About Us</span><h1 class="display">Tentang</h1></div><p class="lead">Sentral Rezeki Hardware hadir untuk menghubungkan kebutuhan produk hardware dengan pelaksanaan di lapangan—praktis untuk customer yang hanya perlu barang, maupun proyek yang membutuhkan supply & install.</p></div><div class="container page-cover reveal"><img src="assets/images/about.svg" alt="Placeholder foto tentang SR Hardware"></div></section>
+<main><section class="page-hero"><div class="container page-grid"><div><span class="eyebrow">About Us</span><h1 class="display">Tentang</h1></div><p class="lead">Sentral Rezeki Hardware hadir untuk menghubungkan kebutuhan produk hardware dengan pelaksanaan di lapangan—praktis untuk customer yang hanya perlu barang, maupun proyek yang membutuhkan supply & install.</p></div><div class="container page-cover reveal"><img src="assets/images/about-real.webp" width="1536" height="1024" fetchpriority="high" decoding="async" alt="Tim berdiskusi mengenai profil aluminium, kaca, dan architectural hardware"></div></section>
 <section class="section-sm"><div class="container two-col"><div class="reveal"><span class="eyebrow">SR Hardware</span><h2 class="h2">Satu sumber untuk hardware, aluminium, dan kaca.</h2></div><div class="copy reveal"><p>Kami bergerak di bidang architectural hardware dengan kategori yang mencakup pintu kaca, shower, sliding, folding, pintu kayu, pintu aluminium, jendela, railing, handrail, hingga kanopi kaca.</p><p>Selain penjualan produk, SR Hardware juga melayani pekerjaan <strong>aplikator / subkontraktor aluminium & kaca</strong>. Dengan model ini, customer dapat membeli komponen saja atau menyerahkan kebutuhan supply dan pemasangan kepada tim kami.</p><p>Fokus kami sederhana: membantu customer mendapatkan spesifikasi yang tepat, komunikasi yang jelas, dan solusi yang sesuai dengan kebutuhan lapangan.</p></div></div></section>
 <section class="section"><div class="container vm-grid"><div class="vm-card reveal"><span class="eyebrow">Yang Kami Kerjakan</span><h3 class="h3">PRODUCT SUPPLY</h3><p>Pengadaan architectural hardware dan aksesori untuk kebutuhan individual, fabricator, toko, kontraktor, maupun proyek.</p></div><div class="vm-card reveal"><span class="eyebrow">Yang Kami Kerjakan</span><h3 class="h3">SUPPLY & INSTALL</h3><p>Pekerjaan aplikasi dan pemasangan aluminium & kaca untuk kebutuhan renovasi, hunian, retail, kantor, dan proyek lainnya.</p></div></div></section>
 <section class="quote-banner"><div class="container reveal"><p>“Bisa beli produknya saja. Bisa juga sekalian kami bantu aplikasikan dan pasang.”</p></div></section>
@@ -47,7 +47,7 @@
 <button class="wa-float js-wa" data-wa-message="Halo SR Hardware, saya ingin bertanya mengenai produk atau jasa pemasangan." aria-label="Hubungi SR Hardware via WhatsApp"><span>WA</span></button>
 <div class="wa-modal" id="waModal" aria-hidden="true">
   <div class="wa-modal-backdrop" data-wa-close></div>
-  <div class="wa-modal-card" role="dialog" aria-modal="true" aria-labelledby="waTitle">
+  <div class="wa-modal-card" role="dialog" aria-modal="true" aria-labelledby="waTitle" tabindex="-1">
     <button class="wa-close" type="button" aria-label="Tutup" data-wa-close>×</button>
     <span class="eyebrow">WhatsApp SR Hardware</span><h2 class="h3" id="waTitle">Pilih admin yang ingin dihubungi</h2><p>Pesan yang kamu tulis akan otomatis diteruskan ke admin pilihanmu.</p>
     <div class="wa-admin-list">
@@ -57,7 +57,5 @@
     </div>
   </div>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/ScrollTrigger.min.js"></script>
-<script src="js/main.js?v=6"></script>
+<script src="js/main.js?v=10"></script>
 </body></html>

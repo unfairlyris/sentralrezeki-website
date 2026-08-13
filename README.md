@@ -1,8 +1,8 @@
 # Sentral Rezeki Hardware — Project Handoff
 
-> **Version:** V6 — Motion Fixed  
+> **Version:** V10 — Full Real-Visual Pass + Self-contained Motion  
 > **Domain:** `https://sentralrezeki.my.id`  
-> **Stack:** HTML, CSS, Vanilla JavaScript, GSAP + ScrollTrigger  
+> **Stack:** HTML, CSS, Vanilla JavaScript + Web Animations API  
 > **Deployment:** GitHub → Cloudflare Pages
 
 ## 1. Project Overview
@@ -34,8 +34,8 @@ Sudah tersedia:
 - SEO dasar, canonical, Open Graph, JSON-LD.
 - `robots.txt`, `sitemap.xml`, `_headers`.
 - Logo + favicon.
-- Smooth Fade-Up Reveal menggunakan GSAP + ScrollTrigger.
-- Fallback animation jika GSAP CDN gagal.
+- Smooth Fade-Up Reveal + desktop smooth wheel scrolling berbasis Vanilla JavaScript / Web Animations API, plus smooth anchor navigation on touch/mobile.
+- Motion self-contained: tidak bergantung pada CDN eksternal.
 - `prefers-reduced-motion` support.
 
 Belum tersedia:
@@ -80,11 +80,11 @@ Belum tersedia:
         ├── sr-hardware-logo.png
         ├── sr-hardware-mark.png
         ├── favicon.png
-        ├── hero.svg
-        ├── about.svg
-        ├── contact.svg
-        ├── service-product.svg
-        ├── service-install.svg
+        ├── hero-real.webp
+        ├── about-real.webp
+        ├── contact-real.webp
+        ├── service-product-real.webp
+        ├── service-install-real.webp
         ├── product-01.svg ... product-11.svg
         └── project-01.svg ... project-08.svg
 ```
@@ -124,7 +124,7 @@ Jika data di atas berubah, gunakan **global search** karena contact/footer/SEO m
 10. Aksesori Hand Railing
 11. Aksesori Kanopi Kaca
 
-### Placeholder Mapping
+### Legacy Placeholder Mapping
 
 | File | Kategori |
 |---|---|
@@ -142,7 +142,7 @@ Jika data di atas berubah, gunakan **global search** karena contact/footer/SEO m
 
 ## 7. Replacing Placeholder Images
 
-Mayoritas foto masih placeholder dan sengaja dibiarkan untuk diganti dengan dokumentasi asli.
+Semua gambar yang tampil pada halaman aktif sudah memakai visual raster fotografis yang relevan. File SVG placeholder lama tetap disimpan sebagai cadangan, tetapi tidak lagi dipakai oleh `produk.html` atau `proyek.html`. Visual pada halaman Proyek bersifat representatif dan sebaiknya diganti dengan dokumentasi proyek asli ketika tersedia.
 
 Rekomendasi:
 - WebP lebih disarankan.
@@ -201,55 +201,34 @@ Hover cukup subtle: `translateY(-4px)` atau image scale maksimal sekitar `1.03`.
 
 ## 10. Motion System — Do Not Mix Styles
 
-Seluruh website menggunakan satu bahasa animasi:
-
-**Smooth Fade-Up Reveal**
+Seluruh website menggunakan satu bahasa animasi: **Smooth Fade-Up Reveal + Smooth Wheel Scroll**.
 
 ```text
 opacity      : 0 → 1
-translateY   : 30px → 0
-duration     : ±0.9s
-ease         : power3.out
-stagger      : ±0.08–0.10s
+translateY   : ±24–46px → 0
+duration     : ±0.75–1.05s
+ease         : cubic-bezier(0.22, 1, 0.36, 1)
+stagger      : ±0.04–0.10s
 repeat       : once only
 ```
 
-Engine utama:
-- GSAP
-- ScrollTrigger
+Engine motion V10 sepenuhnya berada di `js/main.js`: Vanilla JavaScript, Web Animations API, IntersectionObserver, dan requestAnimationFrame smooth-wheel engine untuk desktop/fine pointer. Tidak ada dependency motion CDN. Mobile/touch tetap native agar gesture natural. Anchor link memakai animated smooth scroll dengan offset sticky header. `prefers-reduced-motion` tetap dihormati.
 
 Loaded di seluruh halaman:
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/ScrollTrigger.min.js"></script>
-<script src="js/main.js?v=6"></script>
+<script src="js/main.js?v=10"></script>
 ```
 
-CSS memakai:
+CSS:
 
 ```html
-<link rel="stylesheet" href="css/style.css?v=6">
+<link rel="stylesheet" href="css/style.css?v=10">
 ```
 
-Behavior:
-- Hero/page hero reveal otomatis ketika first load.
-- Section lain reveal ketika masuk viewport.
-- Reveal hanya sekali.
-- Animasi hanya memprioritaskan `transform` + `opacity`.
-- `prefers-reduced-motion` dihormati.
+Debug: `?motion=force` untuk memaksa motion dan `?motion=off` untuk mematikannya.
 
-Jika GSAP gagal dimuat, `main.js` fallback ke `IntersectionObserver` + Web Animations API agar konten tidak diam/invisible.
-
-Untuk debugging motion saja:
-
-```text
-?motion=force
-```
-
-Contoh: `https://sentralrezeki.my.id/?motion=force`
-
-Jangan tambahkan bounce, rotation, aggressive zoom, parallax, pinned section, horizontal-scroll animation, atau scroll hijacking tanpa approval.
+Tetap hindari bounce, rotation agresif, pinned section, dan horizontal-scroll animation.
 
 ## 11. JavaScript
 
@@ -262,8 +241,8 @@ js/main.js
 File tersebut menangani:
 - mobile navigation;
 - Smooth Fade-Up Reveal;
-- GSAP / ScrollTrigger;
-- motion fallback;
+- self-contained smooth wheel scrolling;
+- IntersectionObserver + Web Animations API reveal;
 - reduced motion;
 - WhatsApp picker modal;
 - WhatsApp deeplink;
@@ -390,7 +369,7 @@ Edit → Commit → Push → Cloudflare auto-deploy → QA
 Jika CSS/JS terbaru tidak terlihat karena cache, naikkan query version di **semua HTML** secara konsisten:
 
 ```text
-?v=6 → ?v=7
+?v=10 → ?v=11
 ```
 
 Custom domain utama: `sentralrezeki.my.id`. Jika `www.sentralrezeki.my.id` dipakai, arahkan salah satu ke canonical domain agar tidak ada dua versi production.
@@ -412,7 +391,7 @@ Custom domain utama: `sentralrezeki.my.id`. Jika `www.sentralrezeki.my.id` dipak
 - [ ] Reveal berjalan satu kali.
 - [ ] Tidak ada content tertinggal `opacity: 0`.
 - [ ] Reduced motion tetap menampilkan konten.
-- [ ] Website usable saat CDN GSAP gagal.
+- [ ] Website tidak membutuhkan CDN motion eksternal.
 
 ### Navigation & CTA
 - [ ] Home, Tentang, Produk, Proyek, Contact.
@@ -438,7 +417,7 @@ Custom domain utama: `sentralrezeki.my.id`. Jika `www.sentralrezeki.my.id` dipak
 
 ## 18. Suggested Next Steps
 
-1. Ganti placeholder dengan foto produk/proyek asli.
+1. Ganti visual representatif proyek dengan dokumentasi proyek asli ketika sudah tersedia.
 2. Review copy berdasarkan produk nyata yang dijual.
 3. Isi portfolio dengan proyek asli jika boleh dipublikasikan.
 4. Pastikan domain production aktif.
@@ -472,21 +451,39 @@ Jika di masa depan ada secrets:
 - jangan commit `.env`;
 - gunakan environment variables / secret manager hosting.
 
+### V10 Full Real-Visual Pass + Motion Polish
+
+V10 menyelesaikan pass visual pada halaman aktif: `produk.html` dan `proyek.html` tidak lagi merujuk ke SVG placeholder. Seluruh kategori produk dan kartu proyek sekarang memakai WebP 3:2 yang relevan. Visual proyek bersifat representatif, bukan klaim dokumentasi proyek asli. Motion tetap self-contained tanpa CDN; desktop memakai smooth wheel inertia, sedangkan anchor navigation pada touch/mobile sekarang memakai native smooth behavior saat motion diizinkan.
+
 ## Quick Handoff Summary
 
 ```text
 PROJECT     : Sentral Rezeki Hardware Website
-VERSION     : V6 — Motion Fixed
+VERSION     : V10 — Full Real-Visual Pass + Self-contained Motion
 DOMAIN      : sentralrezeki.my.id
 TYPE        : Static company profile + product catalogue
 BUSINESS    : Supplier + Applicator / Subkontraktor Aluminium & Kaca
-STACK       : HTML / CSS / Vanilla JS / GSAP / ScrollTrigger
+STACK       : HTML / CSS / Vanilla JS / Web Animations API
 HOSTING     : GitHub → Cloudflare Pages
-IMAGES      : Mostly placeholders
+IMAGES      : All active-page catalogue/project visuals use optimized WebP; project imagery is representative until replaced by real documentation
 BACKEND     : None
 FORM        : WhatsApp inquiry (not email backend)
 PRIMARY CTA : WhatsApp Admin selector
-MOTION      : Smooth Fade-Up Reveal only
+MOTION      : Self-contained desktop smooth scroll + Smooth Fade-Up Reveal
 ```
 
 **Untuk developer berikutnya:** baca bagian Motion System, Global Data, Deployment, dan QA Checklist sebelum melakukan perubahan.
+
+## 21. V7 Maintenance Notes
+
+V7 tetap mempertahankan layout, visual, business data, WhatsApp flow, dan satu motion language dari V6. Patch ini fokus pada reliability/QA:
+
+- mobile navigation selalu menyinkronkan state visual dengan `aria-expanded`;
+- menu otomatis menutup setelah memilih link, menekan Escape, atau kembali ke viewport desktop;
+- WhatsApp picker mendapat focus management, Escape handling, dan keyboard focus loop;
+- motion fallback tidak pernah meninggalkan konten tersembunyi jika Web Animations API tidak tersedia;
+- reduced-motion CSS disederhanakan agar konsisten dengan class motion produksi;
+- mobile navigation dapat di-scroll pada viewport pendek;
+- cache-busting CSS/JS dinaikkan menjadi `?v=7`.
+
+Tidak ada perubahan pada business positioning, kategori produk, nomor WhatsApp, alamat, canonical domain, atau desain utama.
