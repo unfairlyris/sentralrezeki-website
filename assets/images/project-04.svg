@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Placeholder PROYEK FOLDING DOOR">
+<defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#eef2f7"/><stop offset="1" stop-color="#dde5ee"/></linearGradient></defs>
+<rect width="1200" height="800" fill="url(#g)"/><rect x="42" y="42" width="1116" height="716" rx="8" fill="none" stroke="#17355f" stroke-opacity=".18" stroke-width="2"/>
+<circle cx="600" cy="322" r="58" fill="#f47a00" fill-opacity=".12"/><path d="M570 322h60M600 292v60" stroke="#f47a00" stroke-width="8" stroke-linecap="round"/>
+<text x="600" y="448" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="42" fill="#17355f">PROYEK FOLDING DOOR</text>
+<text x="600" y="500" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" letter-spacing="3" fill="#718096">GANTI DENGAN FOTO HASIL PEMASANGAN</text>
+<text x="600" y="690" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#9aa5b1">Rekomendasi rasio 3:2 • JPG / WebP</text>
+</svg>
