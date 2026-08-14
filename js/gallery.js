@@ -1,5 +1,5 @@
 /* =========================================================
-   SR HARDWARE — V17 PROJECT GALLERY
+   SR HARDWARE — V18 PROJECT GALLERY
    Masonry gallery + accessible lightbox + per-photo share links.
    ========================================================= */
 (() => {
