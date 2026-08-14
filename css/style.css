@@ -16,55 +16,30 @@
 .reveal{opacity:1;transform:none}::selection{background:rgba(244,122,0,.25)}
 @media(max-width:960px){.nav-links{position:fixed;inset:86px 0 auto;background:white;padding:26px 24px 34px;display:none;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line);box-shadow:var(--shadow);max-height:calc(100vh - 86px);overflow-y:auto}.nav-links.open{display:flex}.nav-links a{padding:8px 0}.nav-links a:after{bottom:3px}.nav-cta{display:none}.menu-btn{display:block}.hero-grid,.statement,.section-head,.page-grid,.two-col,.product-intro,.contact-wrap{grid-template-columns:1fr}.hero-copy{padding:48px 0 0}.hero-media{min-height:500px}.section-head{gap:24px}.service-grid{grid-template-columns:1fr 1fr}.process-grid{grid-template-columns:1fr 1fr}.process-item:nth-child(2){border-right:0}.process-item:nth-child(n+3){border-top:1px solid rgba(255,255,255,.18)}.product-row{grid-template-columns:.8fr 1.2fr}.product-desc{grid-column:1/-1}.footer-grid{grid-template-columns:1fr 1fr}.cta-box{align-items:flex-start}.project-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){.container{width:min(calc(100% - 28px),var(--max))}.section{padding:76px 0}.section-sm{padding:60px 0}.site-header{height:76px}.brand-logo img{width:165px;max-height:45px}.nav-links{inset:76px 0 auto;max-height:calc(100vh - 76px)}.hero{padding-top:28px}.hero-media{min-height:auto;aspect-ratio:4/3}.h1{font-size:clamp(2.9rem,14vw,4.4rem)}.hero-note{grid-template-columns:auto 1fr}.service-grid,.project-grid,.vm-grid{grid-template-columns:1fr}.service-copy p{min-height:0}.process-grid{grid-template-columns:1fr}.process-item,.process-item+ .process-item{padding:22px 0;border-right:0;border-top:1px solid rgba(255,255,255,.18);min-height:auto}.process-item:first-child{border-top:0}.cta-box{padding:34px 26px;flex-direction:column}.page-hero{padding:65px 0 42px}.page-cover{height:auto;aspect-ratio:4/3}.product-row{grid-template-columns:1fr;gap:20px}.product-desc{grid-column:auto}.contact-form{padding:30px 22px}.contact-admins a{flex-direction:column;gap:2px}.footer-grid{grid-template-columns:1fr}.footer-bottom{flex-direction:column}.wa-modal-card{right:16px;bottom:16px;padding:28px 22px}.wa-admin-list button{flex-direction:column;gap:2px}.display{font-size:clamp(3.7rem,21vw,6.2rem)}}
-/* Motion reliability: transform/opacity only; no layout-changing animation. */
-.sr-motion-item{will-change:transform,opacity;backface-visibility:hidden}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal,.sr-motion-item{transform:none!important;transition:none!important;will-change:opacity!important}}
-
 /* =========================================================
-   V11 — Desktop Motion Reliability + Brand Integration
-   Calm architectural movement: transform + opacity first.
+   V14 — Unified interaction & motion support
+   Scroll behavior stays native. Scroll reveal is controlled in JS
+   with one Fade-Up language only: opacity + translateY(30px).
    ========================================================= */
 html{scroll-padding-top:112px}
-body.modal-open{overflow:hidden}
-.site-header{transition:background-color .35s ease,border-color .35s ease,box-shadow .35s ease}
-.site-header.is-scrolled{background:rgba(255,255,255,.92);box-shadow:0 12px 34px rgba(8,29,61,.07);border-bottom-color:rgba(220,226,232,.7)}
-.scroll-progress{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--orange);transform:scaleX(0);transform-origin:0 50%;will-change:transform;pointer-events:none}
-.hero-media img,.page-cover img,.service-card img,.product-row img,.project-card img{transform-origin:center center;will-change:transform}
-.service-card,.vm-card,.project-card,.product-row,.category-chips a{backface-visibility:hidden}
-.btn,.nav-cta,.text-btn,.kicker,.category-chips a,.wa-float,.wa-admin-list button{transition:transform .38s cubic-bezier(.22,1,.36,1),background-color .28s ease,border-color .28s ease,color .28s ease,box-shadow .28s ease}
+body.modal-open,body.nav-open{overflow:hidden}
+.btn,.nav-cta,.text-btn,.kicker,.category-chips a,.wa-float,.wa-admin-list button{transition:transform .32s ease,background-color .28s ease,border-color .28s ease,color .28s ease,box-shadow .28s ease}
 .btn:hover,.nav-cta:hover{transform:translateY(-2px)}
-.service-card{transition:transform .5s cubic-bezier(.22,1,.36,1),box-shadow .5s cubic-bezier(.22,1,.36,1)}
+.service-card{transition:transform .35s ease,box-shadow .35s ease}
 .service-card:hover{transform:translateY(-4px);box-shadow:0 24px 58px rgba(16,47,98,.13)}
-.service-card img{transition:transform .75s cubic-bezier(.22,1,.36,1)}
+.service-card img,.project-card img,.product-row img{transition:transform .4s ease}
 .service-card:hover img{transform:scale(1.02)}
-.project-card img{transition:transform .75s cubic-bezier(.22,1,.36,1)}
 .project-card:hover img{transform:scale(1.025)}
+.product-row:hover img{transform:scale(1.018)}
 .category-chips a:hover{transform:translateY(-3px)}
-.wa-float{transition:transform .4s cubic-bezier(.22,1,.36,1),background-color .25s ease,box-shadow .25s ease}
-.wa-float:hover{transform:translateY(-4px) scale(1.025);box-shadow:0 18px 42px rgba(0,0,0,.25)}
-.sr-motion-item{will-change:transform,opacity;backface-visibility:hidden}
-
-@media(max-width:960px){
- body.nav-open{overflow:hidden}
- .nav-links.open{animation:srNavIn .38s cubic-bezier(.22,1,.36,1) both}
- @keyframes srNavIn{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
-}
-
+.wa-float:hover{transform:translateY(-4px) scale(1.03);box-shadow:0 20px 46px rgba(8,29,61,.28)}
+.wa-float:active{transform:translateY(-1px)}
+@media(max-width:960px){.nav-links.open{animation:none!important}.product-row:hover img{transform:none}}
 @media(prefers-reduced-motion:reduce){
- html{scroll-behavior:auto!important;scroll-padding-top:100px}
- *,*::before,*::after{scroll-behavior:auto!important}
- .reveal,.sr-motion-item{transform:none!important;transition:none!important;will-change:opacity!important}
- .scroll-progress{display:none}
+  html{scroll-behavior:auto!important;scroll-padding-top:100px}
+  *,*::before,*::after{scroll-behavior:auto!important}
+  .service-card:hover,.project-card:hover,.category-chips a:hover,.btn:hover,.nav-cta:hover,.wa-float:hover,.product-row:hover img{transform:none!important}
 }
-
-
-/* V10 — raster visual consistency and subtle media depth */
-.product-row{overflow:clip}
-.product-row img{transition:transform .72s cubic-bezier(.22,1,.36,1),filter .45s ease}
-.product-row:hover img{transform:scale(1.018);filter:saturate(1.025) contrast(1.01)}
-@media(max-width:960px){.product-row:hover img{transform:none;filter:none}}
-@media(prefers-reduced-motion:reduce){.product-row img{transition:none!important}.product-row:hover img{transform:none!important;filter:none!important}}
-
 
 /* =========================================================
    V11 — Desktop Motion + Footer Branding + WhatsApp Identity
@@ -82,18 +57,12 @@ body.modal-open{overflow:hidden}
   box-shadow:0 14px 36px rgba(8,29,61,.23);
 }
 .wa-float img{width:100%;height:100%;object-fit:contain;pointer-events:none}
-.wa-float:hover{background:#fff;transform:translateY(-4px) scale(1.035);box-shadow:0 20px 46px rgba(8,29,61,.28)}
-.wa-float:active{transform:translateY(-1px) scale(.985)}
+.wa-float:hover{background:#fff;transform:translateY(-4px) scale(1.03);box-shadow:0 20px 46px rgba(8,29,61,.28)}
+.wa-float:active{transform:translateY(-1px)}
 
 @media(max-width:640px){
   .footer .brand-logo img{width:220px}
   .wa-float{right:16px;bottom:16px;width:58px;height:58px;padding:6px}
-}
-
-/* Reduced-motion still gets a short opacity reveal, never movement/inertia. */
-@media(prefers-reduced-motion:reduce){
-  .sr-motion-item{transform:none!important;will-change:opacity!important}
-  .service-card:hover,.project-card:hover,.category-chips a:hover,.btn:hover,.nav-cta:hover,.wa-float:hover{transform:none!important}
 }
 
 /* =========================================================
@@ -274,3 +243,85 @@ p,.lead,.footer a,.contact-item a,.contact-address{overflow-wrap:anywhere}
     transform:translate3d(0,10px,0) scale(.9)!important;
   }
 }
+
+
+/* =========================================================
+   V13 — Collision-proof page heroes + deterministic hero type
+   Fixes wide-desktop title overflow and tighter mobile stacking.
+   ========================================================= */
+
+/* Page intro grids must reserve enough physical width for one-word display titles. */
+.page-grid,
+.product-intro{
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:clamp(44px,4.5vw,64px);
+  align-items:end;
+}
+
+/* Keep large page labels inside their own grid track on every desktop width. */
+.page-hero .display{
+  max-width:100%;
+  font-size:clamp(3.6rem,7.25vw,7.25rem);
+  line-height:.94;
+  letter-spacing:-.052em;
+  white-space:nowrap;
+}
+
+/* Homepage headline: calmer sizing and deliberate three-line rhythm. */
+.hero-copy .h1{
+  font-size:clamp(3.15rem,4.45vw,4.75rem);
+  line-height:1.045;
+  letter-spacing:-.04em;
+  max-width:11.8em;
+}
+.hero-title-break{display:block}
+.hero-copy>p{margin-top:26px}
+
+/* More clearance between columns on desktop so animated transforms never appear to collide. */
+@media(min-width:1181px){
+  .hero-grid{gap:clamp(52px,4vw,72px)}
+  .product-intro,.page-grid{gap:64px}
+}
+
+/* At zoomed / compact desktop sizes, keep page-title geometry conservative. */
+@media(min-width:961px) and (max-width:1180px){
+  .page-grid,.product-intro{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px}
+  .page-hero .display{font-size:clamp(3.6rem,7vw,5.25rem)}
+  .hero-copy .h1{font-size:clamp(3.15rem,5vw,4.15rem);line-height:1.055}
+}
+
+/* Tablet: major page intros stack before long copy can squeeze the title. */
+@media(max-width:960px){
+  .page-grid,.product-intro{grid-template-columns:1fr;gap:26px;align-items:start}
+  .page-hero .display{font-size:clamp(3.4rem,12vw,6.35rem);white-space:normal;line-height:.95}
+  .hero-copy .h1{max-width:12.5em}
+}
+
+/* Phones / small tablets: remove remaining side-by-side pressure points. */
+@media(max-width:720px){
+  .product-row{grid-template-columns:1fr;gap:18px}
+  .product-desc{grid-column:auto}
+  .contact-admins a,.wa-admin-list button{flex-direction:column;align-items:flex-start;gap:3px}
+  .footer-bottom{flex-direction:column;align-items:flex-start}
+  .service-tags{gap:7px}
+  .service-tags span{font-size:.68rem;padding:8px 10px}
+  .category-chips a{flex:1 1 210px;min-width:0}
+}
+
+@media(max-width:640px){
+  .page-hero .display{font-size:clamp(3rem,16vw,4.75rem);line-height:.96;letter-spacing:-.045em}
+  .hero-copy .h1{font-size:clamp(2.5rem,10.8vw,3.35rem);line-height:1.07;letter-spacing:-.035em;max-width:none}
+  .hero-title-break{display:block}
+  .hero-copy>p{margin-top:20px}
+  .service-tags span{flex:1 1 calc(50% - 7px)}
+}
+
+@media(max-width:380px){
+  .page-hero .display{font-size:clamp(2.65rem,15vw,3.55rem)}
+  .hero-copy .h1{font-size:clamp(2.25rem,10.5vw,2.85rem)}
+  .service-tags span{flex-basis:100%}
+}
+
+/* V14 maintenance note: do not add custom wheel/inertial scrolling, parallax, pinning,
+   horizontal scroll, bounce, rotation, or reveal scaling. Keep scroll motion to the
+   single Fade-Up Reveal implemented in js/main.js. */
