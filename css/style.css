@@ -17,7 +17,7 @@
 @media(max-width:960px){.nav-links{position:fixed;inset:86px 0 auto;background:white;padding:26px 24px 34px;display:none;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line);box-shadow:var(--shadow);max-height:calc(100vh - 86px);overflow-y:auto}.nav-links.open{display:flex}.nav-links a{padding:8px 0}.nav-links a:after{bottom:3px}.nav-cta{display:none}.menu-btn{display:block}.hero-grid,.statement,.section-head,.page-grid,.two-col,.product-intro,.contact-wrap{grid-template-columns:1fr}.hero-copy{padding:48px 0 0}.hero-media{min-height:500px}.section-head{gap:24px}.service-grid{grid-template-columns:1fr 1fr}.process-grid{grid-template-columns:1fr 1fr}.process-item:nth-child(2){border-right:0}.process-item:nth-child(n+3){border-top:1px solid rgba(255,255,255,.18)}.product-row{grid-template-columns:.8fr 1.2fr}.product-desc{grid-column:1/-1}.footer-grid{grid-template-columns:1fr 1fr}.cta-box{align-items:flex-start}.project-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){.container{width:min(calc(100% - 28px),var(--max))}.section{padding:76px 0}.section-sm{padding:60px 0}.site-header{height:76px}.brand-logo img{width:165px;max-height:45px}.nav-links{inset:76px 0 auto;max-height:calc(100vh - 76px)}.hero{padding-top:28px}.hero-media{min-height:auto;aspect-ratio:4/3}.h1{font-size:clamp(2.9rem,14vw,4.4rem)}.hero-note{grid-template-columns:auto 1fr}.service-grid,.project-grid,.vm-grid{grid-template-columns:1fr}.service-copy p{min-height:0}.process-grid{grid-template-columns:1fr}.process-item,.process-item+ .process-item{padding:22px 0;border-right:0;border-top:1px solid rgba(255,255,255,.18);min-height:auto}.process-item:first-child{border-top:0}.cta-box{padding:34px 26px;flex-direction:column}.page-hero{padding:65px 0 42px}.page-cover{height:auto;aspect-ratio:4/3}.product-row{grid-template-columns:1fr;gap:20px}.product-desc{grid-column:auto}.contact-form{padding:30px 22px}.contact-admins a{flex-direction:column;gap:2px}.footer-grid{grid-template-columns:1fr}.footer-bottom{flex-direction:column}.wa-modal-card{right:16px;bottom:16px;padding:28px 22px}.wa-admin-list button{flex-direction:column;gap:2px}.display{font-size:clamp(3.7rem,21vw,6.2rem)}}
 /* =========================================================
-   V14 — Unified interaction & motion support
+   V15 — Unified interaction & motion support
    Scroll behavior stays native. Scroll reveal is controlled in JS
    with one Fade-Up language only: opacity + translateY(30px).
    ========================================================= */
@@ -322,6 +322,83 @@ p,.lead,.footer a,.contact-item a,.contact-address{overflow-wrap:anywhere}
   .service-tags span{flex-basis:100%}
 }
 
-/* V14 maintenance note: do not add custom wheel/inertial scrolling, parallax, pinning,
+/* V15 maintenance note: do not add custom wheel/inertial scrolling, parallax, pinning,
    horizontal scroll, bounce, rotation, or reveal scaling. Keep scroll motion to the
    single Fade-Up Reveal implemented in js/main.js. */
+
+
+/* =========================================================
+   V16 — Pinterest-style Project Gallery
+   Native masonry columns + accessible lightbox + share.
+   ========================================================= */
+.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+body.gallery-open{overflow:hidden}
+.project-gallery-section{padding-top:58px}
+.project-gallery-toolbar{display:flex;align-items:end;justify-content:space-between;gap:28px;padding-bottom:24px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.project-gallery-toolbar .eyebrow{margin-bottom:8px}
+.project-gallery-toolbar p{margin:0;color:var(--muted);font-size:.88rem;text-align:right}
+.project-masonry{column-count:4;column-gap:14px}
+.project-gallery-item{position:relative;display:inline-block;width:100%;margin:0 0 14px;break-inside:avoid;background:var(--surface);overflow:hidden;vertical-align:top}
+.project-gallery-open{display:block;width:100%;border:0;padding:0;background:transparent;position:relative;overflow:hidden;text-align:left}
+.project-gallery-open img{display:block;width:100%;height:auto;transition:transform .4s ease,filter .35s ease}
+.project-gallery-overlay{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:flex-start;padding:16px;background:linear-gradient(to top,rgba(8,29,61,.58),rgba(8,29,61,0) 48%);opacity:0;transition:opacity .3s ease;pointer-events:none}
+.project-gallery-overlay span{color:#fff;font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;font-weight:800;transform:translateY(4px);transition:transform .3s ease}
+.project-gallery-item:hover .project-gallery-open img,.project-gallery-open:focus-visible img{transform:scale(1.025)}
+.project-gallery-item:hover .project-gallery-overlay,.project-gallery-open:focus-visible .project-gallery-overlay{opacity:1}
+.project-gallery-item:hover .project-gallery-overlay span,.project-gallery-open:focus-visible .project-gallery-overlay span{transform:none}
+.project-gallery-share{position:absolute;top:10px;right:10px;z-index:2;width:38px;height:38px;border:0;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.94);color:var(--navy);box-shadow:0 8px 24px rgba(8,29,61,.16);opacity:0;transform:translateY(-4px);transition:opacity .25s ease,transform .25s ease,background-color .25s ease,color .25s ease}
+.project-gallery-share svg{width:17px;height:17px;fill:currentColor}
+.project-gallery-item:hover .project-gallery-share,.project-gallery-share:focus-visible{opacity:1;transform:none}
+.project-gallery-share:hover{background:var(--orange);color:#fff}
+
+.project-lightbox{position:fixed;inset:0;z-index:120;display:none;color:#fff}
+.project-lightbox.open{display:block}
+.project-lightbox-backdrop{position:absolute;inset:0;background:rgba(4,10,18,.94);backdrop-filter:blur(8px)}
+.project-lightbox-shell{position:absolute;inset:0;display:grid;grid-template-columns:84px minmax(0,1fr) 84px;grid-template-rows:68px minmax(0,1fr);outline:0}
+.project-lightbox-topbar{grid-column:1/-1;grid-row:1;display:flex;align-items:center;justify-content:space-between;padding:0 22px;border-bottom:1px solid rgba(255,255,255,.12);z-index:3}
+.project-lightbox-counter{font-size:.82rem;font-weight:800;letter-spacing:.1em;color:rgba(255,255,255,.72)}
+.project-lightbox-actions{display:flex;align-items:center;gap:8px}
+.project-lightbox-action{height:42px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:0 14px;font-size:.78rem;font-weight:800;letter-spacing:.04em;transition:background-color .25s ease,border-color .25s ease,transform .25s ease}
+.project-lightbox-action svg{width:17px;height:17px;fill:currentColor}
+.project-lightbox-action:hover{background:var(--orange);border-color:var(--orange);transform:translateY(-1px)}
+.project-lightbox-close{width:42px;padding:0;font-size:1.7rem;font-weight:400;line-height:1}
+.project-lightbox-stage{grid-column:2;grid-row:2;min-width:0;min-height:0;margin:0;padding:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.project-lightbox-stage img{display:block;max-width:100%;max-height:calc(100dvh - 142px);width:auto;height:auto;object-fit:contain;box-shadow:0 24px 80px rgba(0,0,0,.3);transition:opacity .18s ease}
+.project-lightbox-stage img.is-loading{opacity:.35}
+.project-lightbox-stage figcaption{max-width:900px;color:rgba(255,255,255,.7);font-size:.82rem;text-align:center;line-height:1.45}
+.project-lightbox-nav{grid-row:2;align-self:stretch;border:0;background:transparent;color:#fff;font-size:3.2rem;font-weight:200;opacity:.66;transition:opacity .25s ease,background-color .25s ease}
+.project-lightbox-nav:hover{opacity:1;background:rgba(255,255,255,.05)}
+.project-lightbox-prev{grid-column:1}
+.project-lightbox-next{grid-column:3}
+.gallery-toast{position:fixed;z-index:140;left:50%;bottom:28px;transform:translate(-50%,18px);background:#fff;color:var(--navy-deep);padding:11px 16px;border-radius:3px;box-shadow:0 16px 48px rgba(0,0,0,.22);font-size:.82rem;font-weight:700;opacity:0;visibility:hidden;transition:opacity .25s ease,transform .25s ease,visibility .25s ease}
+.gallery-toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+
+@media(max-width:1100px){.project-masonry{column-count:3}}
+@media(max-width:720px){
+  .project-gallery-section{padding-top:34px}
+  .project-gallery-toolbar{align-items:flex-start;flex-direction:column;gap:8px;margin-bottom:10px;padding-bottom:18px}
+  .project-gallery-toolbar p{text-align:left}
+  .project-masonry{column-count:2;column-gap:8px}
+  .project-gallery-item{margin-bottom:8px}
+  .project-gallery-share{top:7px;right:7px;width:34px;height:34px;opacity:1;transform:none;background:rgba(255,255,255,.92)}
+  .project-gallery-overlay{display:none}
+  .project-lightbox-shell{grid-template-columns:52px minmax(0,1fr) 52px;grid-template-rows:62px minmax(0,1fr)}
+  .project-lightbox-topbar{padding:0 12px}
+  .project-lightbox-action{height:38px;padding:0 11px}
+  .project-lightbox-action span{display:none}
+  .project-lightbox-close{width:38px;padding:0}
+  .project-lightbox-stage{padding:10px 4px 18px;gap:8px}
+  .project-lightbox-stage img{max-height:calc(100dvh - 128px)}
+  .project-lightbox-stage figcaption{font-size:.74rem;padding:0 6px}
+  .project-lightbox-nav{font-size:2.6rem}
+  .gallery-toast{bottom:calc(18px + env(safe-area-inset-bottom));max-width:calc(100vw - 28px);white-space:nowrap}
+}
+@media(max-width:420px){
+  .project-lightbox-shell{grid-template-columns:42px minmax(0,1fr) 42px}
+  .project-lightbox-nav{font-size:2.2rem}
+}
+@media(hover:none){.project-gallery-share{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){
+  .project-gallery-open img,.project-gallery-overlay,.project-gallery-overlay span,.project-gallery-share,.project-lightbox-action,.project-lightbox-stage img,.gallery-toast{transition:none!important}
+  .project-gallery-item:hover .project-gallery-open img,.project-gallery-open:focus-visible img{transform:none!important}
+}

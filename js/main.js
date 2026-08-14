@@ -1,5 +1,5 @@
 /* =========================================================
-   SENTRAL REZEKI HARDWARE — V14
+   SENTRAL REZEKI HARDWARE — V16
    One motion language only: Smooth Fade-Up Reveal.
    Primary engine: GSAP + ScrollTrigger.
    Fallback: Web Animations API + IntersectionObserver.
@@ -12,9 +12,15 @@
   const qs = new URLSearchParams(location.search);
   const forceMotion = qs.get('motion') === 'force';
   const motionOff = qs.get('motion') === 'off';
-  const reduceMotion = !forceMotion && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const motionOK = !motionOff && !reduceMotion;
-  const REVEAL = Object.freeze({ y: 30, duration: 0.9, stagger: 0.1, start: 'top 88%' });
+  const reduceMotion = !forceMotion && !motionOff && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const motionOK = !motionOff;
+  const REVEAL = Object.freeze(reduceMotion
+    ? { y: 0, duration: 0.3, stagger: 0.035, start: 'top 92%' }
+    : { y: 30, duration: 0.9, stagger: 0.1, start: 'top 88%' }
+  );
+  const GSAP_CDN = 'https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js';
+  const SCROLLTRIGGER_CDN = 'https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js';
+  root.dataset.motionPreference = motionOff ? 'off' : (reduceMotion ? 'reduced' : 'full');
 
   /* ---------------- Navigation ---------------- */
   const menuBtn = document.querySelector('.menu-btn');
@@ -51,7 +57,7 @@
 
     event.preventDefault();
     setMenuOpen(false);
-    target.scrollIntoView({ behavior: motionOK ? 'smooth' : 'auto', block: 'start' });
+    target.scrollIntoView({ behavior: motionOK && !reduceMotion ? 'smooth' : 'auto', block: 'start' });
     history.pushState(null, '', url.hash);
   });
 
@@ -95,7 +101,7 @@
       add(section, Array.from(section.children))
     );
 
-    document.querySelectorAll('.service-grid,.process-grid,.vm-grid,.project-grid,.footer-grid').forEach((grid) =>
+    document.querySelectorAll('.service-grid,.process-grid,.vm-grid,.project-grid,.project-masonry,.footer-grid').forEach((grid) =>
       add(grid, Array.from(grid.children))
     );
 
@@ -136,7 +142,7 @@
     if (!window.gsap || !window.ScrollTrigger) return false;
 
     gsap.registerPlugin(ScrollTrigger);
-    root.dataset.motionEngine = 'gsap-scrolltrigger';
+    root.dataset.motionEngine = reduceMotion ? 'gsap-scrolltrigger-reduced' : 'gsap-scrolltrigger';
 
     groups.forEach((group) => {
       gsap.set(group.items, {
@@ -154,8 +160,10 @@
         stagger: REVEAL.stagger,
         paused: !group.immediate,
         clearProps: 'transform,opacity,visibility,willChange',
+        onStart: () => { group.played = true; },
         onComplete: () => clearRevealStyles(group.items)
       });
+      group.tween = tween;
 
       if (group.immediate) {
         requestAnimationFrame(() => tween.play());
@@ -170,6 +178,33 @@
       }
     });
 
+    // Browser-level safety net: if ScrollTrigger fails to fire for any reason,
+    // IntersectionObserver plays the exact same GSAP tween once.
+    if ('IntersectionObserver' in window) {
+      const byTrigger = new Map();
+      groups.filter((group) => !group.immediate).forEach((group) => {
+        const list = byTrigger.get(group.trigger) || [];
+        list.push(group);
+        byTrigger.set(group.trigger, list);
+      });
+
+      const safetyObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const pending = byTrigger.get(entry.target) || [];
+          setTimeout(() => {
+            pending.forEach((group) => {
+              if (!group.played && group.tween) group.tween.play();
+            });
+          }, 140);
+          safetyObserver.unobserve(entry.target);
+        });
+      }, { threshold: 0.05, rootMargin: '0px 0px -8% 0px' });
+
+      byTrigger.forEach((_, trigger) => safetyObserver.observe(trigger));
+    }
+
+    requestAnimationFrame(() => ScrollTrigger.refresh());
     addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
     return true;
   }
@@ -182,7 +217,7 @@
       return;
     }
 
-    root.dataset.motionEngine = 'waapi-fallback';
+    root.dataset.motionEngine = reduceMotion ? 'waapi-reduced-fallback' : 'waapi-fallback';
 
     const prepare = (group) => {
       group.items.forEach((item) => {
@@ -242,16 +277,56 @@
     byTrigger.forEach((_, trigger) => observer.observe(trigger));
   }
 
-  function initMotion() {
+  function loadScript(src) {
+    return new Promise((resolve, reject) => {
+      const found = Array.from(document.scripts).find((script) => script.src === src);
+      if (found) {
+        if (found.dataset.loaded === 'true') return resolve();
+        found.addEventListener('load', resolve, { once: true });
+        found.addEventListener('error', reject, { once: true });
+        return;
+      }
+
+      const script = document.createElement('script');
+      script.src = src;
+      script.async = true;
+      script.dataset.motionDependency = 'true';
+      script.addEventListener('load', () => {
+        script.dataset.loaded = 'true';
+        resolve();
+      }, { once: true });
+      script.addEventListener('error', reject, { once: true });
+      document.head.appendChild(script);
+    });
+  }
+
+  async function ensureGsapWithin(timeoutMs = 900) {
+    if (window.gsap && window.ScrollTrigger) return true;
+
+    const dependencyLoad = (async () => {
+      if (!window.gsap) await loadScript(GSAP_CDN);
+      if (!window.ScrollTrigger) await loadScript(SCROLLTRIGGER_CDN);
+      return Boolean(window.gsap && window.ScrollTrigger);
+    })().catch(() => false);
+
+    const timeout = new Promise((resolve) => setTimeout(() => resolve(false), timeoutMs));
+    return Promise.race([dependencyLoad, timeout]);
+  }
+
+  async function initMotion() {
     const groups = collectRevealGroups();
 
     if (!motionOK) {
-      root.dataset.motionEngine = motionOff ? 'off' : 'reduced';
+      root.dataset.motionEngine = 'off';
       clearRevealStyles(groups.flatMap((group) => group.items));
       return;
     }
 
-    if (!initGsapMotion(groups)) initFallbackMotion(groups);
+    const gsapReady = await ensureGsapWithin();
+    if (gsapReady && initGsapMotion(groups)) return;
+
+    // CDN blocked/slow/offline: never sacrifice the reveal.
+    initFallbackMotion(groups);
   }
 
   /* ---------------- Mobile WhatsApp clearance ---------------- */

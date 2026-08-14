@@ -1,6 +1,6 @@
 # Sentral Rezeki Hardware — Project Handoff
 
-> **Version:** V14 — Motion Simplification + Content & Asset Cleanup  
+> **Version:** V16 — Interactive Masonry Project Gallery  
 > **Domain:** `https://sentralrezeki.my.id`  
 > **Stack:** HTML, CSS, Vanilla JavaScript, GSAP + ScrollTrigger (with native fallback)  
 > **Deployment:** GitHub → Cloudflare Pages
@@ -42,9 +42,9 @@ Belum tersedia:
 - Backend email form.
 - Analytics/Pixel.
 
-## 3. Important V14 Motion Rule
+## 3. Important V16 Motion Rule
 
-V14 sengaja menghapus custom inertial/smooth-wheel scrolling dan scroll progress bar.
+V16 mempertahankan native browser scrolling dan menambahkan reliability fix khusus agar reveal tidak hilang di desktop.
 
 **Browser harus tetap memakai native scrolling.**
 
@@ -65,12 +65,16 @@ Primary engine:
 - GSAP 3.15
 - ScrollTrigger
 
-Script dimuat melalui jsDelivr di setiap halaman. Jika dependency tersebut tidak tersedia, `js/main.js` otomatis menggunakan fallback:
+`js/main.js` memuat GSAP + ScrollTrigger secara non-blocking dari jsDelivr. Project tidak lagi menaruh script CDN blocking langsung di setiap halaman. Jika CDN lambat, diblokir, atau offline, reveal otomatis beralih ke fallback dalam ±900 ms:
 - Web Animations API
 - IntersectionObserver
 
+Selain itu, saat GSAP berhasil dimuat, IntersectionObserver tetap menjadi safety net untuk memicu tween yang sama jika ScrollTrigger gagal fire pada browser tertentu.
+
+`prefers-reduced-motion` **tidak lagi membuat website statis total**. Pada mode tersebut V15 memakai opacity-only fade singkat (~0.3 s), tanpa `translateY`, untuk menghormati aksesibilitas sambil tetap memberi feedback visual.
+
 Debug URL:
-- `?motion=force` — paksa motion walau perangkat meminta reduced motion.
+- `?motion=force` — paksa full Fade-Up 30px walau perangkat meminta reduced motion.
 - `?motion=off` — matikan reveal.
 
 **Jangan tambahkan:**
@@ -83,6 +87,20 @@ Debug URL:
 - scroll hijacking.
 
 Hover diperbolehkan secara halus: `translateY(-4px)` atau image scale maksimal `1.03`.
+
+## 3A. Desktop Motion Troubleshooting
+
+Jika desktop terlihat tidak beranimasi:
+
+1. hard refresh (`Ctrl + Shift + R`);
+2. test `?motion=force`;
+3. buka DevTools Console dan jalankan `document.documentElement.dataset.motionEngine`;
+4. nilai normal adalah `gsap-scrolltrigger`, `gsap-scrolltrigger-reduced`, `waapi-fallback`, atau `waapi-reduced-fallback`;
+5. jika browser/CDN memblokir GSAP, fallback tetap harus menjalankan reveal.
+
+Cache asset V16:
+- `css/style.css?v=16`
+- `js/main.js?v=16`
 
 ## 4. Page Structure
 
@@ -150,33 +168,51 @@ Jika data di atas berubah, gunakan global search karena kontak/footer/SEO terdup
 10. Aksesori Hand Railing
 11. Aksesori Kanopi Kaca
 
-## 8. Project Images — Important
+## 8. Project Gallery — V16
 
-Visual pada halaman `proyek.html` saat ini masih **representatif**. Jangan mengklaim visual tersebut sebagai dokumentasi pekerjaan asli SR Hardware.
+Halaman `proyek.html` sekarang menggunakan **Pinterest-style masonry gallery**, bukan project card 2 kolom.
 
-File yang diprioritaskan untuk diganti dengan dokumentasi proyek asli:
+Fitur:
+- 19 foto awal dengan rasio asli;
+- 4 kolom desktop, 3 kolom tablet, 2 kolom mobile;
+- thumbnail WebP untuk loading halaman;
+- full-size WebP dimuat saat lightbox dibuka;
+- lightbox prev/next;
+- keyboard `←`, `→`, `Esc`;
+- swipe kiri/kanan pada perangkat sentuh;
+- tombol share per foto;
+- fallback copy-link jika Web Share API tidak tersedia;
+- deep link `#foto-01` s.d. `#foto-19` yang membuka foto tertentu langsung.
+
+Struktur asset:
 
 ```text
-project-featured-real.webp
-project-shower-real.webp
-project-sliding-real.webp
-project-folding-real.webp
-project-railing-tangga-real.webp
-project-railing-balkon-real.webp
-project-handrailing-real.webp
-project-kanopi-real.webp
+assets/images/gallery/
+├── thumbs/
+│   ├── project-01.webp
+│   └── ... project-19.webp
+└── full/
+    ├── project-01.webp
+    └── ... project-19.webp
 ```
 
-Saat mengganti:
-- gunakan WebP/JPG yang sudah dikompres;
-- rasio ideal sekitar 3:2;
-- target ±1200×800 px atau lebih;
-- pertahankan `alt` text yang deskriptif;
-- jangan ubah layout jika tidak diperlukan.
+`js/gallery.js` menangani lightbox, navigasi, share, deep-link, keyboard, dan swipe.
+
+### Menambah foto baru
+
+1. Buat thumbnail WebP di `assets/images/gallery/thumbs/`.
+2. Buat versi full WebP di `assets/images/gallery/full/`.
+3. Tambahkan satu `<article class="project-gallery-item reveal">` pada `#projectGallery` di `proyek.html`.
+4. Nomor `data-gallery-index`, `data-gallery-open`, dan `data-gallery-share` harus berurutan dari `0`.
+5. Pastikan `data-full` mengarah ke file full-size.
+6. Isi `alt` deskriptif.
+7. Update cache query bila `gallery.js` atau CSS berubah.
+
+Rekomendasi asset baru: thumbnail sisi panjang sekitar 900–1000 px; full-size sisi panjang sekitar 1800–2000 px; format WebP/JPG terkompresi.
 
 ## 9. Optimized Brand Assets
 
-V14 mengurangi ukuran file PNG brand tanpa mengubah nama file sehingga HTML lama tetap kompatibel.
+V16 menggunakan PNG brand yang sudah dioptimalkan tanpa mengubah nama file sehingga HTML lama tetap kompatibel.
 
 ```text
 sr-hardware-logo.png          → header logo
@@ -202,6 +238,8 @@ Jangan stretch logo. Ubah container CSS jika perlu, bukan rasio gambar.
 - WhatsApp deeplink;
 - contact form → WhatsApp;
 - mobile floating WhatsApp clearance.
+
+`js/gallery.js` menangani galeri Proyek: masonry lightbox, prev/next, keyboard, swipe, share, dan deep link per foto.
 
 ## 11. Design Guardrails
 
@@ -301,7 +339,7 @@ Contoh update berikutnya: `v=15`.
 
 ```text
 PROJECT     : Sentral Rezeki Hardware
-VERSION     : V14
+VERSION     : V15
 DOMAIN      : sentralrezeki.my.id
 BUSINESS    : Supplier + Aplikator / Subkontraktor Aluminium & Kaca
 STACK       : HTML / CSS / Vanilla JS / GSAP / ScrollTrigger
