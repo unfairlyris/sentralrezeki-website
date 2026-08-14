@@ -1,6 +1,6 @@
 # Sentral Rezeki Hardware — Project Handoff
 
-> **Version:** V16 — Interactive Masonry Project Gallery  
+> **Version:** V17 — Expanded Interactive Project Gallery  
 > **Domain:** `https://sentralrezeki.my.id`  
 > **Stack:** HTML, CSS, Vanilla JavaScript, GSAP + ScrollTrigger (with native fallback)  
 > **Deployment:** GitHub → Cloudflare Pages
@@ -42,9 +42,9 @@ Belum tersedia:
 - Backend email form.
 - Analytics/Pixel.
 
-## 3. Important V16 Motion Rule
+## 3. Important V17 Motion Rule
 
-V16 mempertahankan native browser scrolling dan menambahkan reliability fix khusus agar reveal tidak hilang di desktop.
+V17 mempertahankan native browser scrolling dan menambahkan reliability fix khusus agar reveal tidak hilang di desktop.
 
 **Browser harus tetap memakai native scrolling.**
 
@@ -98,9 +98,9 @@ Jika desktop terlihat tidak beranimasi:
 4. nilai normal adalah `gsap-scrolltrigger`, `gsap-scrolltrigger-reduced`, `waapi-fallback`, atau `waapi-reduced-fallback`;
 5. jika browser/CDN memblokir GSAP, fallback tetap harus menjalankan reveal.
 
-Cache asset V16:
-- `css/style.css?v=16`
-- `js/main.js?v=16`
+Cache asset V17:
+- `css/style.css?v=17`
+- `js/main.js?v=17`
 
 ## 4. Page Structure
 
@@ -168,12 +168,12 @@ Jika data di atas berubah, gunakan global search karena kontak/footer/SEO terdup
 10. Aksesori Hand Railing
 11. Aksesori Kanopi Kaca
 
-## 8. Project Gallery — V16
+## 8. Project Gallery — V17
 
 Halaman `proyek.html` sekarang menggunakan **Pinterest-style masonry gallery**, bukan project card 2 kolom.
 
 Fitur:
-- 19 foto awal dengan rasio asli;
+- 39 foto galeri dengan rasio asli;
 - 4 kolom desktop, 3 kolom tablet, 2 kolom mobile;
 - thumbnail WebP untuk loading halaman;
 - full-size WebP dimuat saat lightbox dibuka;
@@ -212,7 +212,7 @@ Rekomendasi asset baru: thumbnail sisi panjang sekitar 900–1000 px; full-size 
 
 ## 9. Optimized Brand Assets
 
-V16 menggunakan PNG brand yang sudah dioptimalkan tanpa mengubah nama file sehingga HTML lama tetap kompatibel.
+V17 menggunakan PNG brand yang sudah dioptimalkan tanpa mengubah nama file sehingga HTML lama tetap kompatibel.
 
 ```text
 sr-hardware-logo.png          → header logo
