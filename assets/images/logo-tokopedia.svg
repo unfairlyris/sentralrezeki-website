@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="Tokopedia">
+  <rect x="4" y="4" width="56" height="56" rx="16" fill="#42b549"/>
+  <path fill="#fff" d="M21 25.5h22c1.9 0 3.5 1.6 3.5 3.5v10.3c0 6.7-6 12.2-14.5 12.2S17.5 46 17.5 39.3V29c0-1.9 1.6-3.5 3.5-3.5Z"/>
+  <circle cx="26.8" cy="35.4" r="4.4" fill="#42b549"/>
+  <circle cx="37.2" cy="35.4" r="4.4" fill="#42b549"/>
+  <circle cx="26.8" cy="35.4" r="1.9" fill="#fff"/>
+  <circle cx="37.2" cy="35.4" r="1.9" fill="#fff"/>
+  <path d="M24 23c0-4.4 3.6-8 8-8s8 3.6 8 8" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+</svg>

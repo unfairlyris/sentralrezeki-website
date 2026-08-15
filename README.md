@@ -242,11 +242,11 @@ Cloudflare Pages akan deploy otomatis setelah commit/push.
 Asset version V20:
 
 ```text
-style.css?v=20
-main.js?v=20
-gallery.js?v=20
-products-data.js?v=20
-shop.js?v=20
+style.css?v=22
+main.js?v=22
+gallery.js?v=22
+products-data.js?v=22
+shop.js?v=22
 ```
 
 Setelah deployment lakukan hard refresh jika browser masih menampilkan versi lama:

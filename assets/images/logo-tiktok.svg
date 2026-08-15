@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="TikTok">
+  <rect x="4" y="4" width="56" height="56" rx="16" fill="#111"/>
+  <path fill="#25F4EE" d="M29 19v19.8a6 6 0 1 1-4.2-5.7V27a12 12 0 1 0 10.2 11.8V29.3c2.2 1.7 4.8 2.7 7.6 2.8V26c-3.8-.4-6.5-3-7.5-7H29Z" opacity=".95"/>
+  <path fill="#FE2C55" d="M31 17v19.8a6 6 0 1 1-4.2-5.7v-6.1a12 12 0 1 0 10.2 11.8V27.3c2.2 1.7 4.8 2.7 7.6 2.8V24c-3.8-.4-6.5-3-7.5-7H31Z" opacity=".95"/>
+  <path fill="#fff" d="M30 18v19.8a6 6 0 1 1-4.2-5.7v-6.1A12 12 0 1 0 36 37.8V28.3c2.2 1.7 4.8 2.7 7.6 2.8V25c-3.8-.4-6.5-3-7.5-7H30Z"/>
+</svg>

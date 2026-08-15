@@ -107,7 +107,6 @@
       <article class="shop-card" data-product-id="${escapeHTML(product.id)}">
         <button class="shop-card-media" type="button" data-shop-detail="${escapeHTML(product.id)}" aria-label="Lihat detail ${escapeHTML(product.name)}">
           <img src="${escapeHTML(cover)}" alt="${escapeHTML(product.name)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">
-          <span class="shop-card-badge">Shopee</span>
           <span class="shop-card-view">Lihat detail</span>
         </button>
         <div class="shop-card-body">

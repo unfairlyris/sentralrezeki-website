@@ -436,17 +436,19 @@ body.gallery-open{overflow:hidden}
 }
 .footer-pill:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
 .footer-pill-icon{
-  width:32px;
-  height:32px;
-  flex:0 0 32px;
-  border-radius:7px;
+  width:38px;
+  height:38px;
+  flex:0 0 38px;
+  border-radius:10px;
   display:grid;
   place-items:center;
   color:#fff;
-  background:rgba(255,255,255,.09);
+  background:#fff;
   font-size:1rem;
   font-weight:800;
   line-height:1;
+  overflow:hidden;
+  box-shadow:inset 0 0 0 1px rgba(12,30,58,.08);
 }
 .footer-pill-icon svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7}
 .footer-pill-icon svg .icon-dot{fill:currentColor;stroke:none}
@@ -487,7 +489,7 @@ body.shop-modal-open{overflow:hidden}
 .shop-search-label{display:block;margin-bottom:9px;font-size:.7rem;text-transform:uppercase;letter-spacing:.13em;font-weight:800;color:var(--navy)}
 .shop-search-box{position:relative;display:flex;align-items:center;max-width:720px}
 .shop-search-box svg{position:absolute;left:16px;width:20px;height:20px;fill:none;stroke:var(--muted);stroke-width:1.8;pointer-events:none}
-.shop-search-box input{width:100%;height:54px;border:1px solid #cfd6de;background:#fff;padding:0 52px 0 49px;color:var(--ink);outline:0;border-radius:0;transition:border-color .2s ease,box-shadow .2s ease}
+.shop-search-box input{width:100%;height:54px;border:1px solid #cfd6de;background:#fff;padding:0 52px 0 49px;color:var(--ink);outline:0;border-radius:0;transition:border-color .2s ease,box-shadow .2s ease;appearance:none;-webkit-appearance:none}
 .shop-search-box input:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(16,47,98,.08)}
 .shop-search-clear{position:absolute;right:8px;width:38px;height:38px;border:0;background:transparent;color:var(--muted);font-size:1.45rem;line-height:1}
 .shop-search-clear:hover{color:var(--orange)}
@@ -679,3 +681,11 @@ body.shop-modal-open{overflow:hidden}
 .shop-card-title {
   word-break: normal;
 }
+
+/* V22 — footer logo cards + search clear cleanup */
+.footer-pill-icon img{display:block;width:24px;height:24px;object-fit:contain}
+.footer-shop-pill .footer-pill-icon img{width:26px;height:26px}
+input[type="search"]::-webkit-search-decoration,
+input[type="search"]::-webkit-search-cancel-button,
+input[type="search"]::-webkit-search-results-button,
+input[type="search"]::-webkit-search-results-decoration{display:none}
