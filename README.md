@@ -263,3 +263,6 @@ Jangan menambahkan harga/stok manual ke card produk kecuali ada proses sinkronis
 - Replaced AI-generated imagery on Beranda, Tentang, and Kontak with actual store/showroom photos supplied by the client.
 - Home hero now uses the storefront photo.
 - Only the latest seven client-supplied photos are used for these replacements.
+
+## V24 — Actual Photo Deployment Fix
+V24 overwrites the existing legacy image filenames (`hero-real.webp`, `about-real.webp`, `contact-real.webp`, and service images) with the client's latest actual store/showroom photos. Image URLs also include `?v=24`, HTML is served no-cache, and asset cache is reduced to 1 hour while the site remains under active development.

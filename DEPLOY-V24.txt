@@ -1,0 +1,24 @@
+SR HARDWARE V24 — IMPORTANT DEPLOY STEPS
+
+1. EXTRACT the ZIP first. Do NOT upload the ZIP file itself to GitHub.
+2. Upload/replace the CONTENTS of the extracted folder in the SAME production repository/branch used by Cloudflare Pages.
+3. Make sure these files show as changed in the GitHub commit:
+   - index.html
+   - tentang.html
+   - contact.html
+   - _headers
+   - assets/images/hero-real.webp
+   - assets/images/service-product-real.webp
+   - assets/images/service-install-real.webp
+   - assets/images/about-real.webp
+   - assets/images/contact-real.webp
+4. Commit the changes.
+5. In Cloudflare Pages > Deployments, confirm the production deployment uses THAT NEW COMMIT and says Success.
+6. Verify directly after deploy:
+   https://sentralrezeki.my.id/assets/images/hero-real.webp?v=24
+   This must show the REAL storefront photo.
+7. Then open:
+   https://sentralrezeki.my.id/?v=24
+   and hard refresh once (Ctrl+Shift+R).
+
+V24 deliberately overwrites the OLD image filenames, so old AI images cannot remain as the production source once the commit is actually deployed.
