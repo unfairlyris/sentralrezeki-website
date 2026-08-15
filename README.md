@@ -266,3 +266,7 @@ Jangan menambahkan harga/stok manual ke card produk kecuali ada proses sinkronis
 
 ## V24 — Actual Photo Deployment Fix
 V24 overwrites the existing legacy image filenames (`hero-real.webp`, `about-real.webp`, `contact-real.webp`, and service images) with the client's latest actual store/showroom photos. Image URLs also include `?v=24`, HTML is served no-cache, and asset cache is reduced to 1 hour while the site remains under active development.
+
+
+## V26 — Legacy Template Cleanup
+The old, unused template image set has been removed after checking that none of those files are referenced by current HTML/CSS/JS. Current actual store/showroom photos, all 39 project-gallery files, Shopee product catalog data, logos, social icons, and WhatsApp assets remain untouched. See `DELETE-LEGACY-ASSETS.txt` for the exact remote GitHub deletion list.

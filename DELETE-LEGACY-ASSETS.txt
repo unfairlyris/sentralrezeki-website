@@ -1,0 +1,33 @@
+V26 — SAFE LEGACY IMAGE CLEANUP
+
+These files were verified as NOT referenced by the current HTML/CSS/JS.
+They are legacy/template image assets and are safe to remove from the repository:
+
+assets/images/hero-real.webp
+assets/images/service-product-real.webp
+assets/images/service-install-real.webp
+assets/images/about-real.webp
+assets/images/contact-real.webp
+assets/images/product-pintu-kaca-real.webp
+assets/images/product-shower-real.webp
+assets/images/product-sliding-real.webp
+assets/images/product-folding-real.webp
+assets/images/product-kayu-real.webp
+assets/images/product-aluminium-real.webp
+assets/images/product-jendela-real.webp
+assets/images/product-railing-real.webp
+assets/images/product-railing-balkon-real.webp
+assets/images/product-handrailing-real.webp
+assets/images/product-kanopi-real.webp
+
+DO NOT DELETE:
+- assets/images/storefront-actual-v25.webp
+- assets/images/showroom-products-actual-v25.webp
+- assets/images/showroom-hardware-actual-v25.webp
+- assets/images/about-showroom-actual-v25.webp
+- assets/images/contact-showroom-actual-v25.webp
+- assets/images/gallery/* (all 39 project photos)
+- logo / favicon / WhatsApp / social marketplace icon files
+
+IMPORTANT FOR GITHUB WEB:
+Uploading V26 does NOT delete existing files in GitHub. Delete the 16 legacy files above from the repository once, then commit the deletion.
