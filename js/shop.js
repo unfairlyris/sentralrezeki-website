@@ -4,7 +4,18 @@
   const catalog = window.SR_SHOP_CATALOG;
   if (!catalog || !Array.isArray(catalog.products)) return;
 
-  const PER_PAGE = 7;
+  const ROWS_PER_PAGE = 7;
+
+  function getColumnsPerRow() {
+    if (window.matchMedia('(max-width: 640px)').matches) return 2;
+    if (window.matchMedia('(max-width: 900px)').matches) return 3;
+    if (window.matchMedia('(max-width: 1120px)').matches) return 4;
+    return 5;
+  }
+
+  function getPerPage() {
+    return ROWS_PER_PAGE * getColumnsPerRow();
+  }
   const FALLBACK_IMAGE = 'assets/images/sr-hardware-mark.png';
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -159,10 +170,11 @@
 
   function render({ scrollTop = false } = {}) {
     const filtered = getFiltered();
-    const totalPages = Math.max(1, Math.ceil(filtered.length / PER_PAGE));
+    const perPage = getPerPage();
+    const totalPages = Math.max(1, Math.ceil(filtered.length / perPage));
     state.page = Math.min(Math.max(1, state.page), totalPages);
-    const start = (state.page - 1) * PER_PAGE;
-    const current = filtered.slice(start, start + PER_PAGE);
+    const start = (state.page - 1) * perPage;
+    const current = filtered.slice(start, start + perPage);
 
     grid.innerHTML = current.map(cardTemplate).join('');
     empty.hidden = filtered.length !== 0;
@@ -384,6 +396,22 @@
     else if (state.selected) closeProduct({ update: false });
     render();
   });
+
+  let lastPerPage = getPerPage();
+  let resizeTimer = null;
+  window.addEventListener('resize', () => {
+    window.clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(() => {
+      const nextPerPage = getPerPage();
+      if (nextPerPage === lastPerPage) return;
+
+      // Preserve approximately the same catalog position when the number of columns changes.
+      const previousFirstIndex = (state.page - 1) * lastPerPage;
+      lastPerPage = nextPerPage;
+      state.page = Math.floor(previousFirstIndex / nextPerPage) + 1;
+      render();
+    }, 120);
+  }, { passive: true });
 
   render();
 

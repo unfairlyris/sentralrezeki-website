@@ -1,4 +1,19 @@
-# SR Hardware V20 — Online Product Catalog
+# Sentral Rezeki Hardware — V21
+
+## Perubahan V21
+
+- Katalog Shopee tetap memuat seluruh data produk hasil export.
+- Pagination sekarang berbasis **7 baris per halaman**, bukan 7 produk.
+- Desktop (>1120 px): **5 kolom × 7 baris = 35 produk/page**.
+- Desktop/tablet (901–1120 px): **4 kolom × 7 baris = 28 produk/page**.
+- Tablet (641–900 px): **3 kolom × 7 baris = 21 produk/page**.
+- HP (≤640 px): **2 kolom × 7 baris = 14 produk/page**.
+- Pagination otomatis menyesuaikan jika viewport berubah.
+- Hero `KATALOG PRODUK` diperbaiki agar tidak bertabrakan dengan copy di sebelah kanan.
+- Long product title diberi overflow protection.
+- Cache asset dinaikkan ke `?v=21`.
+
+---
 
 Production baseline untuk website **Sentral Rezeki Hardware**.
 
