@@ -258,3 +258,8 @@ Ctrl + Shift + R
 ## Guardrail
 
 Jangan menambahkan harga/stok manual ke card produk kecuali ada proses sinkronisasi yang jelas. Tujuan V20 adalah menjaga website sebagai **katalog + gateway ke marketplace**, bukan membuat ecommerce checkout baru.
+
+## V23 update
+- Replaced AI-generated imagery on Beranda, Tentang, and Kontak with actual store/showroom photos supplied by the client.
+- Home hero now uses the storefront photo.
+- Only the latest seven client-supplied photos are used for these replacements.
