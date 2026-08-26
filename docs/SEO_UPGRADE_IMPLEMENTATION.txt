@@ -1,0 +1,32 @@
+SEO UPGRADE BUILD
+=================
+
+Generated from the existing 685-product catalog without inventing price, stock, ratings, or unsupported technical specifications.
+
+Changes:
+- 685 product SEO pages rebuilt with responsive shell, canonical, OG, image, Product schema, real breadcrumb, category, related products, WhatsApp CTA, and marketplace link.
+- 8 category pages rebuilt as crawlable product directories, providing static inbound links to all product SEO pages.
+- 6 article pages expanded into substantive guidance and given self-canonical Article schema.
+- 4 location pages rebuilt with self-canonical local context and factual Sentral Rezeki address.
+- 3 campaign landing pages kept useful for ads but marked noindex,follow to avoid keyword cannibalization with SEO category pages.
+- Sitemap regenerated from indexable pages only.
+- WebSite SearchAction changed from ?search= to ?q= and shop.js accepts both.
+- Shop search index now includes existing SEO alias/keyword fields.
+- Catalog UI links product cards to static detail pages, while modal marketplace link points to each product's Shopee URL.
+- Root JSON-LD malformed scripts removed and breadcrumb schemas normalized.
+- Added css/seo.css and updated cache rules.
+- Product search titles are capped for cleaner SERP/social snippets while H1 keeps the full catalog name.
+- Added Twitter title/description/image metadata and product/article-specific Open Graph types.
+
+SEO taxonomy counts:
+- Floor Hinge Kaca: 31 products
+- Patch Fitting Kaca: 22 products
+- Door Closer: 15 products
+- Spider Fitting Kaca: 2 products
+- Shower Hardware: 55 products
+- Aksesoris Aluminium: 273 products
+- Aksesoris Kaca: 75 products
+- Hardware Kaca & Pintu: 212 products
+
+Indexable sitemap URLs: 708
+Noindex campaign pages: 3

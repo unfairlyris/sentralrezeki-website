@@ -1,0 +1,51 @@
+SENTRAL REZEKI V7.7 — WHATSAPP COLLISION FIX
+Date: 2026-08-26
+
+Issue confirmed
+- Desktop floating WhatsApp inherited layout/decorative rules from older V14/V15 variants.
+- Multiple grid/pseudo-element definitions made the component fragile and allowed the logo/halo/copy to visually collide.
+- The previous arrow consumed additional horizontal space without adding enough utility.
+
+V7.7 reset
+- Desktop component rebuilt as a simple flex utility dock.
+- Desktop size: 232 x 60 px.
+- WhatsApp icon: fixed 42 x 42 px.
+- Fixed 11 px gap between icon and copy.
+- Copy shortened to:
+  Konsultasi WhatsApp
+  Produk, stok & proyek
+- Arrow removed.
+- Old decorative sweep removed.
+- Animation retained through controlled icon attention ring, green rail pulse, and subtle panel glow.
+- >=1100 px: compact text dock.
+- 721–1099 px: icon-only.
+- <=720 px: smaller icon-only.
+
+Measured visual QA
+Viewport 1440 px:
+- dock 232 px wide
+- icon ends x=1245
+- copy starts x=1256
+- clear gap = 11 px
+- horizontal overflow = 0
+
+Viewport 1200 px:
+- clear icon/copy gap = 11 px
+- horizontal overflow = 0
+
+Viewport 1100 px:
+- clear icon/copy gap = 11 px
+- horizontal overflow = 0
+
+Viewport 1099 / 768 / 390 / 320 px:
+- copy hidden
+- icon-only mode active
+- horizontal overflow = 0
+
+Site consistency
+- 713 HTML pages
+- 713/713 floating WhatsApp components updated
+- 713/713 stylesheet references bumped to style.css?v=35
+- main.js syntax PASS
+- shop.js syntax PASS
+- gallery.js syntax PASS

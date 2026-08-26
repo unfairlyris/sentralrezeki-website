@@ -356,7 +356,7 @@
 
   /* ---------------- WhatsApp picker ---------------- */
   const modal = document.getElementById('waModal');
-  let pendingMessage = 'Halo SR Hardware, saya ingin bertanya.';
+  let pendingMessage = 'Halo Sentral Rezeki, saya ingin bertanya.';
   let lastFocus = null;
 
   const focusables = () => modal
@@ -415,7 +415,7 @@
 
   document.querySelectorAll('.js-wa').forEach((btn) => btn.addEventListener('click', (event) => {
     event.preventDefault();
-    openPicker(btn.dataset.waMessage);
+    openWA('628111017471', btn.dataset.waMessage || pendingMessage);
   }));
 
   document.querySelectorAll('[data-wa-close]').forEach((el) => el.addEventListener('click', () => closePicker()));
@@ -452,8 +452,13 @@
     form.addEventListener('submit', (event) => {
       event.preventDefault();
       const data = new FormData(form);
-      openPicker(`Halo SR Hardware, saya ingin mengirim permintaan.\n\nNama: ${data.get('name')}\nNo. WhatsApp: ${data.get('phone')}\nKebutuhan: ${data.get('need')}\n\nDetail:\n${data.get('message')}`);
+      openWA('628111017471', `Halo Sentral Rezeki, saya ingin mengirim permintaan.\n\nNama: ${data.get('name')}\nKebutuhan: ${data.get('need')}\n\nDetail:\n${data.get('message')}`);
     });
+  }
+
+  /* V7.11: keep local folder navigation functional while preserving clean production URL */
+  if ((location.protocol === 'http:' || location.protocol === 'https:') && /\/panduan\/index\.html$/.test(location.pathname)) {
+    history.replaceState(null, '', location.pathname.replace(/index\.html$/, '') + location.search + location.hash);
   }
 
   initWaClearance();

@@ -1,0 +1,14 @@
+SENTRAL REZEKI V7.8 - COMPRO INTEGRATION
+
+Source: NEW CATALOG SR HARDWARE (1) (5).pdf, 14 pages.
+
+Implemented without adding/relabeling product SKUs:
+- Homepage proof strip: founded 2017, founder industry experience 4+ decades, 1,000+ customers as stated in company profile.
+- Tentang page: company history, founder Hartono Muljadi, company facts, vision and mission.
+- SR Hardware page: customer-facing brand copy, official product-family structure from catalog, PDF catalog access.
+- Official PDF copied to assets/documents/katalog-sr-hardware.pdf.
+- Existing 29 online SR Hardware products preserved as-is. No SKU additions or brand remapping performed.
+- Global stylesheet cache bumped to v36.
+
+Source-specific caveat:
+The 1,000+ customer figure and 4+ decades experience are claims stated in the supplied company profile.

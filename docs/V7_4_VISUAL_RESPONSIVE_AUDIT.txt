@@ -1,0 +1,60 @@
+SENTRAL REZEKI — V7.4 VISUAL & RESPONSIVE AUDIT
+Date: 2026-08-26
+
+Scope reviewed
+- Beranda
+- Kontak
+- Produk
+- Proyek
+- SR Hardware
+- Panduan/article
+- Representative category, product detail, and area-service pages
+- Viewport widths: 320, 375, 390, 768, 1024, 1440 px
+
+Production issues found and corrected
+1. Contact hero collision on desktop
+   Cause: oversized .display title inside a two-column generic page-grid collided with the lead copy.
+   Fix: Contact no longer uses the generic display/page-grid hero. It now uses a dedicated single-column contact hero with conservative type sizing.
+
+2. Contact page looked over-composed / template-generated
+   Cause: giant title + multiple eyebrow labels + numbered route cards + large CTA card + separate information card produced too many repeated visual motifs.
+   Fix: rebuilt contact page into a conventional business structure:
+   - simple heading and intro
+   - primary WhatsApp + backup numbers
+   - factual contact information
+   - one focused request form
+   - showroom/location block
+   - compact area-service links
+
+3. SR Hardware horizontal overflow at 390 px
+   Cause: mobile SR Hardware display headline was too large for the viewport.
+   Fix: reduced mobile display scale and added shrink-safe brand hero grid behavior.
+
+4. Project gallery too cramped on narrow phones
+   Cause: gallery remained two columns down to 320–390 px, making captions and controls crowded.
+   Fix: gallery becomes one column at <=560 px. Two columns remain for wider mobile/tablet widths.
+
+5. Floating WhatsApp collision risk on mobile
+   Existing JS clearance behavior was verified. The floating button hides while an equivalent WhatsApp CTA/form/footer is visible on <=720 px and returns when needed.
+
+Responsive audit result after fixes
+- 10 representative page types x 6 viewport widths checked.
+- Horizontal overflow cases: 0
+- Visible elements outside viewport: 0
+
+Technical regression checks
+- HTML pages: 713
+- JSON-LD blocks: 2,826 valid
+- Broken internal links/assets: 0
+- Pages without exactly one H1: 0
+- Duplicate titles: 0
+- Duplicate meta descriptions: 0
+- Duplicate canonicals: 0
+- Missing title/description/canonical: 0
+- main.js syntax: PASS
+- shop.js syntax: PASS
+- gallery.js syntax: PASS
+
+Notes
+- Main homepage and article reading layouts were intentionally not redesigned because their structure was stable in the visual audit.
+- Product catalog dynamic cards were not restyled in this pass. This pass focuses on production errors, responsive behavior, and Contact-page visual hierarchy.

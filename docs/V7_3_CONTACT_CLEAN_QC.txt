@@ -1,0 +1,21 @@
+SENTRAL REZEKI WEBSITE — V7.3 CONTACT CLEAN QC
+Date: 2026-08-26
+
+Scope
+- Contact page layout reorganized only; global design system retained.
+- Primary contact hierarchy now prioritizes Admin Utama.
+- Retail / Project / General WhatsApp routes remain available.
+- Backup admins remain available with lower visual priority.
+- Contact form simplified: phone field removed because submission itself opens WhatsApp.
+- Address, hours, email and service area grouped into one information panel.
+- Showroom image moved to a dedicated visit card instead of competing with contact details.
+- Area-service SEO links retained but presented as a compact coverage section.
+
+QA
+- Site-wide HTML internal-link/asset check: PASS
+- Site-wide JSON-LD parsing: PASS
+- Every HTML page exactly one H1: PASS
+- Contact page header/footer/floating WhatsApp retained: PASS
+- Contact form JavaScript updated for removed phone field: PASS
+- main.js syntax: PASS
+- CSS brace balance: PASS

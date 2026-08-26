@@ -1,0 +1,24 @@
+SENTRAL REZEKI V7.10 — PANDUAN DISCOVERABILITY QA
+
+Purpose: make Panduan a first-class discoverable section without turning the site into a blog-heavy layout.
+
+HTML pages checked: 713
+JSON-LD blocks parsed: 2826
+QA issues: 0
+
+Changes:
+- Panduan added to global header between Produk and Proyek.
+- Panduan active state enabled on all Panduan pages.
+- Panduan added to footer navigation on all pages.
+- Homepage receives a compact editorial Panduan & Referensi section with 3 selected guides.
+- Mid-desktop nav spacing adjusted so 6 links + Consultation CTA fit at 1024px without overflow.
+- Tablet/mobile keep the existing hamburger behavior.
+
+Validation:
+- Global nav order checked site-wide.
+- Local links/assets checked.
+- JSON-LD parsed.
+- Duplicate title/description/canonical checked.
+- Render smoke test: 390, 1024, 1440 px; no horizontal overflow detected on homepage and Panduan index.
+
+Result: PASS

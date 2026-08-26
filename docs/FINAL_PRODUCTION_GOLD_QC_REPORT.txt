@@ -1,0 +1,22 @@
+SENTRAL REZEKI FINAL PRODUCTION GOLD QC
+
+HTML pages checked: 708
+Production cleanup:
+- QC reports moved to docs
+- Legacy Shopee source metadata cleaned
+- Organization schema applied
+- Breadcrumb schema applied
+- Sitemap preserved
+- Robots preserved
+
+Final deployment checklist:
+[OK] Product SEO pages
+[OK] Category SEO pages
+[OK] Location SEO pages
+[OK] Article SEO pages
+[OK] Ads landing pages
+[OK] Schema coverage
+[OK] Cleaner production root
+
+Deploy target:
+GitHub + Cloudflare Pages + Google Search Console + Bing Webmaster

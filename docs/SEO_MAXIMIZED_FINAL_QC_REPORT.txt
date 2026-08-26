@@ -1,0 +1,96 @@
+SENTRAL REZEKI SEO MAXIMIZED - FINAL STATIC QC REPORT
+=====================================================
+Build date: 2026-08-26
+Scope: user-supplied static website package
+
+FINAL VALIDATION RESULTS
+------------------------
+HTML files scanned: 711
+Indexable HTML pages: 708
+Noindex campaign pages: 3
+Sitemap URLs: 708
+Sitemap/indexable mismatch: 0
+Canonical mismatches: 0
+Duplicate canonical URLs: 0
+Duplicate titles: 0
+Duplicate meta descriptions: 0
+HTML titles longer than 65 characters: 0
+Product title maximum length: 64 characters
+Meta descriptions longer than 160 characters: 0
+Missing viewport: 0
+Missing required Open Graph metadata: 0
+Missing H1 / multiple H1: 0
+Invalid JSON-LD scripts: 0
+Broken internal HTML links: 0
+Broken CSS local url() references: 0
+Product SEO pages: 685
+Product pages without static inbound links: 0
+SEO pages without static inbound links: 0
+Product schema structural issues found by build audit: 0
+Product IDs missing from SEO category directories: 0
+Unknown extra product IDs in category directories: 0
+Local HTTP checks against sitemap URLs: 708 / 708 returned HTTP 200
+Responsive overflow checks: 20 / 20 passed across 320, 375, 768, and 1440 px template tests
+JavaScript syntax: shop.js PASS, products-data.js PASS
+Original product records changed: 0 (excluding added seoCategory and seoPage fields)
+
+SEO ARCHITECTURE CHANGES
+------------------------
+1. Rebuilt all 685 product SEO pages into responsive pages integrated with the Sentral Rezeki visual shell.
+2. Added absolute self-canonical, viewport, robots, OG/Twitter metadata, product image, Product schema, Organization/WebSite schema, and real BreadcrumbList.
+3. Preserved full product names in H1 while shortening search/social titles for cleaner snippets.
+4. Removed the generated keyword-stuffing block from product pages.
+5. Added visible product description, safe purchase checklist, WhatsApp CTA, marketplace CTA, related products, category links, and article links.
+6. Built 8 crawlable SEO category directories and mapped every product into one primary SEO category.
+7. Every product page now has static inbound links. Product inbound link count in audit: minimum 4, average 5.12, maximum 6.
+8. Expanded all 6 SEO articles from thin snippets into substantive informational guides.
+9. Rebuilt 4 location pages with self-canonical URLs, actual Sentral Rezeki address, area context, LocalBusiness schema, category links, and contact path.
+10. Campaign landing pages are marked noindex,follow and excluded from sitemap to reduce cannibalization with category SEO pages.
+11. Regenerated sitemap from indexable pages only.
+12. SearchAction now uses ?q= and shop.js accepts both ?q= and legacy ?search=.
+13. Shop search now indexes existing seoAliases, seoCustomerAliases, seoKeywords, seoTransactionKeywords, seoProjectKeywords, seoLocations, and seoCategory.
+14. Product catalog cards now expose the static SEO detail page. The modal marketplace button now points to the actual product Shopee URL.
+15. Added seoCategory and seoPage fields to each catalog product without changing any original catalog field value.
+16. Cleaned malformed root JSON-LD and normalized root BreadcrumbList schemas.
+17. Corrected Shopee accessibility label and conflicting Shopee/WhatsApp copy.
+18. Added static category directory section to produk.html and crawlable location links to contact.html.
+19. Added css/seo.css for dedicated SEO-page layout.
+20. Removed Google Fonts CSS @import and moved font discovery to HTML link/preconnect tags.
+21. Updated static caching rules and added X-Frame-Options: SAMEORIGIN.
+22. Optimized the About building image to a 210,368-byte WebP and removed the unreferenced 2.3 MB PNG source from the production package.
+23. Added Twitter title/description/image metadata and more appropriate product/article Open Graph types on generated SEO pages.
+24. Added Shopee CDN preconnect and high-priority product hero image loading hints without changing the source product-image data.
+
+SEO TAXONOMY COUNTS
+-------------------
+Floor Hinge Kaca: 31
+Patch Fitting Kaca: 22
+Door Closer: 15
+Spider Fitting Kaca: 2
+Shower Hardware: 55
+Aksesoris Aluminium: 273
+Aksesoris Kaca: 75
+Hardware Kaca & Pintu: 212
+Total: 685
+
+CONTENT DEPTH AFTER BUILD
+-------------------------
+Product pages: minimum observed ~246 visible words; median ~313 words.
+Articles: ~378-479 visible words each.
+Location pages: ~287-289 visible words each.
+Category pages: all include guidance plus a complete static product directory.
+
+DELIBERATE CONSTRAINTS / ITEMS FOR HUMAN REVIEW
+-----------------------------------------------
+A. Product cover/gallery images still use the existing Shopee CDN because the supplied catalog has no local product-image library. Visible images and Product schema now use those URLs, but image ownership/availability remains an external dependency.
+B. Product Offer/price/availability/rating schema is intentionally NOT fabricated. The supplied data does not provide stable authoritative price, stock, or review data. This limits eligibility for some Google product rich-result features but avoids false structured data.
+C. SEO taxonomy assignment is deterministic from existing names/descriptions. All 685 products are covered, but taxonomy quality should receive business review. See docs/SEO_PRODUCT_TAXONOMY_REVIEW.csv.
+D. Brand is included only when detected conservatively from product name/description. Unknown or ambiguous products omit brand rather than defaulting everything to SR Hardware.
+E. Legacy layering in css/style.css was not aggressively refactored because that is primarily a maintainability task with regression risk, not a prerequisite for this SEO architecture repair.
+F. Live Google Search Console indexing, Core Web Vitals field data, backlinks, query impressions, and actual SERP/ranking impact can only be assessed after deployment and recrawl. This QC validates the supplied static build, not Google's future indexing decisions.
+
+FILES FOR REVIEW
+----------------
+docs/SEO_UPGRADE_IMPLEMENTATION.txt
+docs/SEO_PRODUCT_TAXONOMY_REVIEW.csv
+docs/SEO_MAXIMIZED_FINAL_QC_REPORT.txt

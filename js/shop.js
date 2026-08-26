@@ -23,6 +23,7 @@
   const search = document.getElementById('shopSearch');
   const clearSearch = document.getElementById('shopSearchClear');
   const resultCount = document.getElementById('shopResultCount');
+  const categoryFilter = document.getElementById('shopCategory');
   const pageSummary = document.getElementById('shopPageSummary');
   const pagination = document.getElementById('shopPagination');
   const empty = document.getElementById('shopEmpty');
@@ -35,7 +36,6 @@
   const modalCategory = document.getElementById('shopModalCategory');
   const modalSku = document.getElementById('shopModalSku');
   const modalDescription = document.getElementById('shopModalDescription');
-  const modalShopee = document.getElementById('shopModalShopee');
   const modalShare = document.getElementById('shopModalShare');
   const modalWhatsapp = document.getElementById('shopModalWhatsapp');
   const modalImageCounter = document.getElementById('shopModalImageCounter');
@@ -56,7 +56,15 @@
       product.sku,
       product.category,
       product.categoryPath,
+      product.catalogCategory,
       product.description,
+      product.seoAliases,
+      product.seoCustomerAliases,
+      product.seoKeywords,
+      product.seoTransactionKeywords,
+      product.seoProjectKeywords,
+      product.seoLocations,
+      product.seoCategory,
       product.id
     ].join(' '))
   }));
@@ -65,8 +73,9 @@
 
   const params = new URLSearchParams(location.search);
   const state = {
-    query: params.get('q') || '',
+    query: params.get('q') || params.get('search') || '',
     page: Math.max(1, Number.parseInt(params.get('page') || '1', 10) || 1),
+    category: params.get('kategori') || '',
     selected: null,
     selectedImage: 0,
     returnFocus: null
@@ -80,14 +89,20 @@
 
   function getFiltered() {
     const terms = normalize(state.query).trim().split(/\s+/).filter(Boolean);
-    if (!terms.length) return products;
-    return products.filter((product) => terms.every((term) => product._search.includes(term)));
+    return products.filter((product) => {
+      const matchesTerms = !terms.length || terms.every((term) => product._search.includes(term));
+      const matchesCategory = !state.category || product.catalogCategory === state.category;
+      return matchesTerms && matchesCategory;
+    });
   }
 
   function updateURL({ includeProduct = true, replace = true } = {}) {
     const url = new URL(location.href);
     if (state.query.trim()) url.searchParams.set('q', state.query.trim());
     else url.searchParams.delete('q');
+
+    if (state.category) url.searchParams.set('kategori', state.category);
+    else url.searchParams.delete('kategori');
 
     if (state.page > 1) url.searchParams.set('page', String(state.page));
     else url.searchParams.delete('page');
@@ -100,7 +115,7 @@
   }
 
   function cardTemplate(product) {
-    const category = product.category || 'Hardware';
+    const category = product.catalogCategory || product.seoCategory || product.category || 'Hardware';
     const cover = product.cover || FALLBACK_IMAGE;
     const sku = product.sku ? `<span class="shop-card-sku">SKU ${escapeHTML(product.sku)}</span>` : '';
     return `
@@ -110,12 +125,12 @@
           <span class="shop-card-view">Lihat detail</span>
         </button>
         <div class="shop-card-body">
-          <span class="shop-card-category" title="${escapeHTML(product.categoryPath || category)}">${escapeHTML(category)}</span>
+          <span class="shop-card-category" title="${escapeHTML(product.catalogCategory || product.categoryPath || category)}">${escapeHTML(category)}</span>
           <button class="shop-card-title" type="button" data-shop-detail="${escapeHTML(product.id)}">${escapeHTML(product.name)}</button>
           ${sku}
           <div class="shop-card-actions">
             <button class="shop-card-detail" type="button" data-shop-detail="${escapeHTML(product.id)}">Detail</button>
-            <a class="shop-card-market" href="${escapeHTML(product.shopeeUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Cek harga dan stok ${escapeHTML(product.name)} di Shopee">Shopee ↗</a>
+            <a class="shop-card-market" href="${escapeHTML(product.seoPage || '#')}" aria-label="Buka halaman lengkap ${escapeHTML(product.name)}">Detail lengkap ↗</a>
           </div>
         </div>
       </article>`;
@@ -235,10 +250,9 @@
     state.selected = product;
     state.returnFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     modalTitle.textContent = product.name;
-    modalCategory.textContent = product.categoryPath || product.category || 'Hardware';
+    modalCategory.textContent = product.catalogCategory || product.seoCategory || product.category || 'Hardware';
     modalSku.textContent = product.sku ? `SKU: ${product.sku}` : `Kode Produk: ${product.id}`;
-    modalDescription.textContent = product.description || 'Deskripsi produk dapat dilihat lebih lengkap di Shopee.';
-    modalShopee.href = product.shopeeUrl;
+    modalDescription.textContent = product.description || 'Deskripsi produk dapat ditanyakan langsung melalui WhatsApp.';
     renderModalGallery(product);
 
     modal.classList.add('open');
@@ -273,8 +287,8 @@
     const url = new URL(location.href);
     url.searchParams.set('product', String(state.selected.id));
     const data = {
-      title: `${state.selected.name} — SR Hardware`,
-      text: `Lihat ${state.selected.name} di katalog SR Hardware.`,
+      title: `${state.selected.name} — Sentral Rezeki`,
+      text: `Lihat ${state.selected.name} di katalog Sentral Rezeki.`,
       url: url.toString()
     };
     try {
@@ -292,7 +306,7 @@
   function askWhatsapp() {
     if (!state.selected || !waBridge) return;
     const product = state.selected;
-    waBridge.dataset.waMessage = `Halo SR Hardware, saya ingin bertanya mengenai produk:\n${product.name}\nKode Produk: ${product.id}\n${product.shopeeUrl}`;
+    waBridge.dataset.waMessage = `Halo Sentral Rezeki, saya ingin bertanya mengenai produk:\n${product.name}\nKode Produk: ${product.id}\n${new URL(product.seoPage, location.origin).href}`;
     closeProduct({ update: true });
     setTimeout(() => waBridge.click(), 80);
   }
@@ -313,8 +327,27 @@
     }
   }
 
+  if (categoryFilter) {
+    const categories = catalog.catalogCategories?.length
+      ? catalog.catalogCategories
+      : [...new Set(products.map((product) => product.catalogCategory).filter(Boolean))].sort((a,b) => a.localeCompare(b, 'id'));
+    categories.forEach((category) => {
+      const option = document.createElement('option');
+      option.value = category;
+      option.textContent = category;
+      categoryFilter.appendChild(option);
+    });
+    categoryFilter.value = categories.includes(state.category) ? state.category : '';
+    state.category = categoryFilter.value;
+    categoryFilter.addEventListener('change', () => {
+      state.category = categoryFilter.value;
+      state.page = 1;
+      render();
+    });
+  }
+
   search.value = state.query;
-  if (totalBadge) totalBadge.textContent = `${products.length.toLocaleString('id-ID')} Produk Online`;
+  if (totalBadge) totalBadge.textContent = `${products.length.toLocaleString('id-ID')} Produk Aktif`;
 
   let searchTimer;
   search.addEventListener('input', () => {
@@ -389,7 +422,9 @@
     const nextParams = new URLSearchParams(location.search);
     state.query = nextParams.get('q') || '';
     state.page = Math.max(1, Number.parseInt(nextParams.get('page') || '1', 10) || 1);
+    state.category = nextParams.get('kategori') || '';
     search.value = state.query;
+    if (categoryFilter) categoryFilter.value = state.category;
     const wantedProduct = nextParams.get('product');
     if (wantedProduct) openProduct(wantedProduct, { push: false });
     else if (state.selected) closeProduct({ update: false });

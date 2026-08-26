@@ -1,0 +1,54 @@
+SENTRAL REZEKI WEBSITE — EXECUTION V6 QC REPORT
+Date: 2026-08-26
+
+SCOPE IMPLEMENTED
+1. Public corporate identity standardized to "Sentral Rezeki".
+2. SR Hardware positioned as owned/product brand, not company name.
+3. Shopee removed from customer-facing frontend links, buttons, notes, and Product sameAs references.
+4. WhatsApp CTA routes directly to Admin Utama: +62 811-1017-471.
+5. Admin Cadangan 1 and 2 remain available in contact/footer sections.
+6. Customer paths added: Retail, Proyek, Umum/Konsultasi.
+7. Company profile improved with Jabodetabek service area, Mon-Sat 09:00-17:00 hours, outside-area third-party shipping, consultation/survey/project positioning.
+8. SR Hardware highlight and brand directory added.
+9. Catalog taxonomy separated from SEO taxonomy. 13 practical catalog categories added without deleting existing SEO landing taxonomy.
+10. Category filter added to the 685-product catalog.
+11. Price and stock remain non-static and are confirmed via WhatsApp.
+12. HardwareStore structured data added to key corporate pages.
+
+CATALOG TAXONOMY V6
+- Handle, Kunci & Door Hardware: 231
+- Pintu, Jendela & Sistem Aluminium: 120
+- Fastener & Peralatan Instalasi: 72
+- Sliding & Folding Hardware: 58
+- Shower & Partisi Kaca: 52
+- Floor Hinge & Pivot: 30
+- Glass Clamp, Clip & Connector: 28
+- Sealant, Karet & Consumables: 27
+- Patch Fitting & Pintu Kaca Frameless: 24
+- Railing & Glass Support: 24
+- Door Closer & Penutup Pintu: 14
+- Aksesoris Kaca Umum: 4
+- Spider Fitting & Fasad Kaca: 1
+Total: 685
+
+QC RESULTS
+- HTML pages checked: 711
+- Product SEO pages: 685
+- Product pages in sitemap: 685
+- Total sitemap URLs: 708
+- JSON-LD blocks parsed: 2,824
+- JSON-LD parse errors: 0
+- Missing local href/src references: 0
+- Product pages missing canonical: 0
+- Product pages with Admin Utama WA CTA: 685/685
+- Visible Shopee text in HTML: 0 files
+- Shopee outgoing anchors in HTML: 0
+- shopeeUrl fields in catalog JS: 0
+- JavaScript syntax: PASS (main.js, shop.js, products-data.js)
+
+KNOWN TECHNICAL DEPENDENCY
+Product images are still served from the existing Shopee CDN URLs contained in the latest product/media export. They are not presented as Shopee links or UI, but the image hosting remains an external technical dependency. Migrating those 1,633 image references to owned storage should be treated as a separate media-migration step so it does not destabilize the current release.
+
+FILES
+- docs/CATALOG_TAXONOMY_V6.csv: product-by-product catalog taxonomy mapping.
+- docs/EXECUTION_V6_QC_REPORT.txt: this report.

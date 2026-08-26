@@ -1,0 +1,34 @@
+SENTRAL REZEKI — V7.5 WHATSAPP VISUAL QA
+
+Scope
+- Redesigned floating WhatsApp CTA for desktop.
+- Mobile keeps an icon-only floating WhatsApp button.
+- Replaced WhatsApp artwork with the user-supplied logo.
+- Existing WhatsApp routing remains on Admin Utama (+62 811-1017-471).
+- Existing mobile collision/clearance logic remains intact.
+
+Desktop behavior
+- Compact conversation card, 318 x 82 px.
+- Green-tinted neutral background with restrained border/shadow.
+- Copy: "Konsultasi via WhatsApp" / "Tanya produk, stok & kebutuhan proyek".
+- Subtle entrance, ambient glow, icon halo, and hover movement.
+- prefers-reduced-motion disables nonessential animations.
+
+Mobile behavior
+- At <=720 px the text panel and decorative elements are hidden.
+- Only the circular WhatsApp logo remains, 56 x 56 px.
+- Existing JS can hide the float while another WhatsApp CTA, contact form, or footer is visible.
+
+Regression QA
+- HTML pages: 713
+- H1 errors: 0
+- Invalid JSON-LD: 0
+- JSON-LD blocks: 2826
+- Broken internal links/assets: 0
+- Duplicate titles: 0
+- Duplicate meta descriptions: 0
+- Duplicate canonicals: 0
+- Missing title/description/canonical: 0
+- JS syntax: PASS (main.js, shop.js, gallery.js)
+- Responsive representative audit: 10 page types x 6 widths (320, 375, 390, 768, 1024, 1440)
+- Horizontal/visible overflow issues: 0

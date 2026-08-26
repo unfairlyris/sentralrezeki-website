@@ -1,0 +1,16 @@
+SENTRAL REZEKI V7.9 - VISIBLE COMPANY PROFILE EVIDENCE QC
+
+HTML pages: 713
+JSON-LD blocks parsed: 2826
+PDF size: 3.11 MB
+Cover size: 8.2 KB
+
+PDF exists: PASS
+Cover exists: PASS
+About visible source card: PASS
+About PDF open link: PASS
+About PDF download link: PASS
+Homepage proof points to source: PASS
+All HTML CSS v37: PASS
+
+Errors: 0

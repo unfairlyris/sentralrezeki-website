@@ -1,0 +1,28 @@
+V7.11 - PANDUAN LOCAL ROUTING + SR HARDWARE LOGO CONSISTENCY
+
+Issues confirmed from user review:
+1. Panduan navigation pointed to a directory path (panduan/). On file:// local preview in Windows/Chrome this can show a directory listing instead of panduan/index.html.
+2. SR Hardware was still presented as oversized text in major brand-facing headings instead of the official wordmark.
+3. Site-wide footer incorrectly referenced an SR Hardware footer asset where the Sentral Rezeki corporate logo should be used.
+
+Changes:
+- 713 HTML pages updated.
+- All internal Panduan directory links now explicitly target panduan/index.html for reliable local preview.
+- Canonical remains https://sentralrezeki.my.id/panduan/.
+- On HTTP/HTTPS, main.js cleans /panduan/index.html to /panduan/ in the browser address bar without reloading.
+- Homepage SR Hardware display heading replaced with official uploaded SR Hardware wordmark while preserving semantic H2 text for accessibility/SEO.
+- SR Hardware page hero display H1 replaced with official uploaded wordmark while preserving semantic H1 text for accessibility/SEO.
+- SR Hardware logo in brand assets refreshed using the official uploaded source.
+- Footer corrected site-wide to use Sentral Rezeki logo instead of the wrong SR Hardware footer asset.
+- CSS cache bumped to v39; main.js cache bumped to v33.
+
+QA:
+- HTML pages: 713
+- Broken local links/assets: 0
+- JSON-LD parse errors: 0
+- Old raw internal href to panduan/: 0
+- Explicit internal Panduan index links: 1427
+- Wrong footer SR Hardware asset references: 0
+- Exact large SR Hardware headings are now rendered as official logo in the two intended brand-facing locations.
+- Desktop 1440 and mobile 390 render: no horizontal overflow on homepage or SR Hardware page.
+- JavaScript syntax: PASS

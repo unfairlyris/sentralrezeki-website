@@ -1,0 +1,50 @@
+SENTRAL REZEKI — V7.2 PRODUCTION CONSISTENCY AUDIT
+Date: 2026-08-26
+
+ROOT CAUSE FOUND
+The production build had two separate page shells:
+- Main pages used .site-header + .footer + floating WhatsApp.
+- 706 SEO/content pages used .seo-header + .seo-footer and had no floating WhatsApp.
+This caused different logo sizing, different nav order, missing Consultation CTA, missing WhatsApp float, and visibly inconsistent page identity.
+
+FIXES APPLIED
+1. Unified header on all 713 HTML pages to the main site header system.
+2. Unified nav order everywhere: Beranda / Tentang / Produk / Proyek / Kontak.
+3. Restored the Konsultasi WhatsApp header CTA on SEO/content pages.
+4. Added the same floating WhatsApp + admin picker on all 713 pages.
+5. Fixed SR Hardware page, which was also missing the floating WhatsApp.
+6. Unified the full site footer across all pages, including social links, Shopee, and Tokopedia.
+7. Removed public/internal-looking SEO folder names from user-facing URL architecture:
+   /artikel-seo/ -> /panduan/
+   /produk-seo/ -> /produk/
+   /kategori-seo/ -> /kategori/
+   /lokasi-seo/ -> /area-layanan/
+8. Added 301 redirects from all old URL structures.
+9. Added /panduan/ index page as a real public knowledge section.
+10. Updated canonicals, Open Graph URLs, internal links, Breadcrumb JSON-LD and sitemap.
+11. Preserved the article typography/content layout that was already working well.
+
+FINAL QA
+- HTML pages checked: 713
+- Site header present: 713/713
+- Global footer present: 713/713
+- Floating WhatsApp present: 713/713
+- main.js exactly once per page: 713/713
+- Navigation variants: 1
+- Nav order: Beranda / Tentang / Produk / Proyek / Kontak
+- Shopee footer link: 713/713
+- Tokopedia footer link: 713/713
+- Sitemap URLs: 710
+- Structured-data blocks parsed successfully: 2,826
+- Broken local links/assets: 0
+- Duplicate titles: 0
+- Duplicate meta descriptions: 0
+- Duplicate canonicals: 0
+- Pages without exactly one H1: 0
+- Old *-seo references outside redirect compatibility rules: 0
+- JavaScript syntax check: PASS
+
+NOT CHANGED
+- Article content and core article reading layout were intentionally preserved.
+- Product image CDN strategy remains unchanged per current business decision.
+- Landing ad pages remain excluded from the sitemap as before, but now use the same site shell for visual consistency.

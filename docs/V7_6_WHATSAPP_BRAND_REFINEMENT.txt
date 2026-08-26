@@ -1,0 +1,27 @@
+V7.6 WhatsApp + Brand Refinement
+
+Changes
+- Desktop WhatsApp moved into a compact right-edge dock to reduce content obstruction.
+- Removed orange-style halo/decorative geometry from desktop treatment.
+- Added visible but restrained motion: slide-in, periodic sheen, icon pulse, arrow cue.
+- Mobile remains icon-only and reduced to 52px outer / 44px logo.
+- About-page brand text chips replaced by supplied brand logos.
+- Geneva removed.
+- Added supplied Onassis and Lion logos.
+- Logo wall includes SR Hardware, Dekkson, Inter Key, Reallock, Arrone, Kin Long, Dumont, Hampton, Strong, Bellucci, Onassis, X-Key, Lion, Dormakaba, CISA.
+- Brand source images optimized for web.
+- CSS cache version bumped to v34 site-wide.
+
+QA
+- HTML pages: 713
+- Floating WhatsApp present: 713/713
+- CSS cache version v34: 713/713
+- JSON-LD blocks valid: 2,826 / 2,826
+- Broken local links/assets: 0
+- Brand logo assets: 15 / 15
+- Total optimized brand logo payload: ~80 KB
+- Geneva removed from public brand section
+- Desktop full WhatsApp dock: >=1100px
+- Tablet compact icon: 721-1099px
+- Mobile compact icon: <=720px
+- main.js / shop.js / gallery.js syntax: PASS

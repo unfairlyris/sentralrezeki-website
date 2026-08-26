@@ -1,0 +1,44 @@
+SENTRAL REZEKI V7 EXECUTION REPORT
+
+Products: 685
+Descriptions cleaned/normalized: 428
+Taxonomy assignments changed from V6: 4
+SR Hardware products identified from name/description: 29
+Product SEO pages updated: 685
+Shopee customer-facing logo asset removed: yes
+Shopee CDN product images intentionally retained: yes
+
+Catalog taxonomy V7:
+- Aksesoris Kaca Umum: 4
+- Door Closer & Penutup Pintu: 14
+- Fastener & Peralatan Instalasi: 72
+- Floor Hinge & Pivot: 30
+- Glass Clamp, Clip & Connector: 28
+- Handle, Kunci & Door Hardware: 235
+- Patch Fitting & Pintu Kaca Frameless: 24
+- Pintu, Jendela & Sistem Aluminium: 120
+- Railing & Glass Support: 24
+- Sealant, Karet & Consumables: 27
+- Shower & Partisi Kaca: 48
+- Sliding & Folding Hardware: 58
+- Spider Fitting & Fasad Kaca: 1
+
+Executed without new business facts:
+- Professional product directory redesign
+- Professional service-area cards
+- Accurate catalog category links on homepage
+- Product description marketplace-copy cleanup
+- Taxonomy precision improvements
+- Visible project-type captions and filters using existing photo descriptions
+- Dedicated SR Hardware brand page from identifiable catalog products
+- Sitemap update and CSS/JS cache version bump
+
+Skipped because they require owner-confirmed information:
+- Year established
+- Legal entity / registration information
+- Exact free-delivery minimum, radius, and exclusions
+- Authorized distributor / official partner claims for third-party brands
+- Customer names, client logos, testimonials, project values, or project addresses
+- Real-time price and stock
+- Sales ranking / best-selling products
+- Project scope details not visible or verifiable from the supplied photos

@@ -1,0 +1,56 @@
+SENTRAL REZEKI WEBSITE V7 — QC REPORT
+
+Build scope
+- 685 active catalog products retained
+- 685 product SEO pages retained and updated
+- 13 catalog taxonomy groups retained
+- 8 SEO directory landing categories retained
+- 39 project photos retained
+- New SR Hardware brand page added
+- Shopee CDN product images intentionally retained
+
+QC results
+- HTML files: 712
+- Sitemap URLs: 709
+- JSON-LD blocks: 2,825
+- JSON-LD parse errors: 0
+- Broken internal links/assets: 0
+- Duplicate page titles: 0
+- Duplicate meta descriptions: 0
+- Duplicate canonical URLs: 0
+- Pages without exactly one H1: 0
+- Product pages: 685
+- Product descriptions empty: 0
+- Product cover images missing: 0
+- Customer-facing Shopee links: 0
+- Visible Shopee text: 0
+- Marketplace phrases `harga tercantum`: 0
+- Marketplace stock-confirmation phrases: 0
+- Seller/chat marketplace instructions checked: 0
+- main.js syntax: PASS
+- shop.js syntax: PASS
+- gallery.js syntax: PASS
+
+V7 changes
+- Rebuilt the product directory visual as dedicated professional category cards.
+- Added product counts, hierarchy, card actions, stronger spacing, border system, hover states, and responsive layout.
+- Rebuilt area-service links with a dedicated professional card component.
+- Fixed homepage links that previously pointed to non-existent product anchors; they now filter the live catalog taxonomy.
+- Refined taxonomy for four bathroom-door lock products that were incorrectly grouped as Shower Hardware.
+- Cleaned/normalized marketplace-oriented copy in 428 product descriptions without changing core technical specifications.
+- Updated all 685 SEO product pages from the cleaned catalog descriptions.
+- Added visible project-type captions to all 39 photos using existing image descriptions, without adding locations.
+- Added project filters for Railing & Tangga, Fasad & Partisi, and Kanopi & Eksterior.
+- Added dedicated SR Hardware page using 29 catalog products whose names/descriptions identify them as SR Hardware.
+- Added SR Hardware to sitemap and linked it from homepage/catalog.
+- Removed unused Shopee logo asset. Shopee CDN image URLs remain by explicit decision.
+
+Information intentionally not invented / still owner-dependent
+- Year established
+- Legal entity and registration data
+- Exact free-delivery radius/minimum/exclusions
+- Authorized distributor / official partner status for third-party brands
+- Customer/client names, logos, testimonials
+- Project addresses, values, contractual scope not verifiable from photos
+- Real-time price and inventory
+- Sales ranking / best-selling products

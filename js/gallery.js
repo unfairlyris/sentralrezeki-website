@@ -1,5 +1,5 @@
 /* =========================================================
-   SR HARDWARE — V18 PROJECT GALLERY
+   SENTRAL REZEKI — V29 PROJECT GALLERY
    Masonry gallery + accessible lightbox + per-photo share links.
    ========================================================= */
 (() => {
@@ -126,7 +126,7 @@
     const url = new URL(location.href);
     url.hash = data.id;
     const payload = {
-      title: 'Galeri Proyek SR Hardware',
+      title: 'Galeri Proyek Sentral Rezeki',
       text: data.alt,
       url: url.href
     };
@@ -204,6 +204,27 @@
     if (/^#foto-\d{2}$/.test(location.hash)) openFromHash();
     else if (lightbox.classList.contains('open')) close({ restoreFocus: false, clearHash: false });
   });
+
+
+  // V29: visible project-type filters. Filtering does not alter the lightbox source order.
+  const filterButtons = Array.from(document.querySelectorAll('[data-project-filter]'));
+  if (filterButtons.length) {
+    filterButtons.forEach((button) => button.addEventListener('click', () => {
+      const category = button.dataset.projectFilter || '';
+      filterButtons.forEach((b) => {
+        const active = b === button;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+      let visible = 0;
+      items.forEach((item) => {
+        const show = !category || item.dataset.projectCategory === category;
+        item.hidden = !show;
+        if (show) visible += 1;
+      });
+      document.querySelectorAll('[data-gallery-count]').forEach((el) => { el.textContent = String(visible); });
+    }));
+  }
 
   openFromHash();
 })();
