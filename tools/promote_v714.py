@@ -4,7 +4,7 @@ from xml.etree import ElementTree as ET
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 LINKEDIN = "https://www.linkedin.com/company/sentral-rezeki-hardware"
-PAYLOAD_SHA256 = "2e3b9e800b3b3b9e59062c2b39a3574ecd9bbfca49fbca3c52fcee10df0f04be"
+PAYLOAD_SHA256 = "6775f72f26a4d71aeada0d6c778d0502a7936b21fa9a04912046fd5ca4eba5df"
 BOOT = ROOT / ".v714"
 TEMPLATES_B64 = (BOOT / "templates.b64").read_text(encoding="ascii").strip()
 PAYLOAD_B64 = "".join(
