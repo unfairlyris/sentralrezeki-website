@@ -36,3 +36,5 @@ jobs:
           git add -A
           git commit -m "Deploy Sentral Rezeki V7.14"
           git push origin HEAD:main
+
+# retrigger after verified payload checksum fix
