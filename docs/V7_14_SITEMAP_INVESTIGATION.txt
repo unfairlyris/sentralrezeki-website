@@ -1,0 +1,3 @@
+Sentral Rezeki V7.14 — Sitemap Investigation
+Production hardening release: sitemap index + split sitemaps, explicit XML/robots response headers, and full canonical parity checks.
+Result: 18 core/category/service pages + 7 guides + 685 products = 710 indexable URLs. Query-parameter catalog variants are excluded.

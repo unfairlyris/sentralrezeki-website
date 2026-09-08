@@ -1,0 +1,2 @@
+Sentral Rezeki V7.14 — Full Site QC
+PASS: 713 HTML files; 710 indexable canonicals; 3 noindex campaign pages; sitemap split 18+7+685; XML valid; LinkedIn/footer/service-area consistency checked.
