@@ -1,0 +1,38 @@
+name: Promote Sentral Rezeki V7.14
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/promote-v714.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  promote:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Promote V7.14 and run QC
+        run: python tools/promote_v714.py
+
+      - name: Commit production V7.14
+        run: |
+          rm -rf .v714
+          rm -f tools/promote_v714.py
+          rm -f .github/workflows/promote-v714.yml
+          rmdir tools 2>/dev/null || true
+          rmdir .github/workflows 2>/dev/null || true
+          rmdir .github 2>/dev/null || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Deploy Sentral Rezeki V7.14"
+          git push origin HEAD:main
