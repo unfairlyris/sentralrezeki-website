@@ -1,0 +1,4 @@
+Sentral Rezeki V7.14 deployment marker
+GitHub source: main
+Marker: v714-c17f49-2026-09-11-1138-GMT+7
+Expected sitemap: sitemap index (pages + guides + products)
