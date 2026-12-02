@@ -8,3 +8,14 @@
 .seo-guide-grid .seo-card h2{font-size:1.32rem;line-height:1.35;margin:16px 0 8px}
 .seo-guide-grid .seo-card p{margin-top:auto}
 @media(max-width:800px){.seo-guide-grid{grid-template-columns:1fr}}
+
+/* V32 — Contextual article links: visible and keyboard accessible. */
+article.seo-prose :is(p, li, td) a:not(.seo-btn){
+  color:#1757a6;
+  font-weight:600;
+  text-decoration:underline;
+  text-decoration-thickness:1px;
+  text-underline-offset:3px;
+}
+article.seo-prose :is(p, li, td) a:not(.seo-btn):hover{color:#a34c00;text-decoration-thickness:2px}
+article.seo-prose :is(p, li, td) a:not(.seo-btn):focus-visible{outline:2px solid #1757a6;outline-offset:3px;border-radius:2px}
